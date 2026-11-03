@@ -1,18 +1,20 @@
 import { Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
-import { AnomalyDetail } from "./pages/AnomalyDetail";
-import { AnomalyQueue } from "./pages/AnomalyQueue";
+import { AnalyzeDocument } from "./pages/AnalyzeDocument";
+import { Benchmark } from "./pages/Benchmark";
 import { Dashboard } from "./pages/Dashboard";
-import { DocumentUpload } from "./pages/DocumentUpload";
+import { DocumentDetail } from "./pages/DocumentDetail";
+import { ReviewQueue } from "./pages/ReviewQueue";
 
 function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Dashboard />} />
-        <Route path="anomalies" element={<AnomalyQueue />} />
-        <Route path="documents/:id" element={<AnomalyDetail />} />
-        <Route path="upload" element={<DocumentUpload />} />
+        <Route path="documents" element={<ReviewQueue />} />
+        <Route path="documents/:id" element={<DocumentDetail />} />
+        <Route path="analyze" element={<AnalyzeDocument />} />
+        <Route path="benchmark" element={<Benchmark />} />
       </Route>
     </Routes>
   );

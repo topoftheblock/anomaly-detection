@@ -1,156 +1,98 @@
 import datetime as dt
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict
 
 
-class LineItem(BaseModel):
-    description: str
-    quantity: float
-    unit_price: float
-    amount: float
+class DocumentSubmit(BaseModel):
+    text: str
+    filename: str | None = None
+    mode: str = "neurosymbolic"
 
 
-class DocumentIngest(BaseModel):
-    """Payload accepted by the Parsing & Extraction Agent.
+class FactOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
 
-    In production this would be the structured output of an OCR/LayoutLM
-    pipeline; here the caller submits the already-extracted fields directly,
-    which keeps the portfolio project's scope on the agent swarm rather than
-    on document parsing infrastructure.
-    """
-
-    source_filename: str | None = None
-    vendor_name: str
-    tax_id: str | None = None
-    po_number: str | None = None
-    currency: str = "EUR"
-
-    document_creation_date: dt.date | None = None
-    transaction_date: dt.date | None = None
-    delivery_date: dt.date | None = None
-    contract_end_date: dt.date | None = None
-    submission_date: dt.date | None = None
-    processing_date: dt.date | None = None
-
-    line_items: list[LineItem] = Field(default_factory=list)
-    tax_amount: float = 0.0
-    discount_amount: float = 0.0
-    total_amount: float = 0.0
+    key: str
+    entity: str
+    attribute: str
+    value: str
+    value_type: str
+    lines: list[int]
+    quote: str
+    source: str
+    asserted: bool
 
 
-class RuleViolationOut(BaseModel):
-    rule_code: str
-    category: str
-    rule_name: str
+class InconsistencyOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    kind: str
+    lines: list[int]
+    fact_keys: list[str]
+    suspect_fact_key: str
+    expected_value: str | None
+    rules: list[str]
     message: str
-    severity: str
-
-    class Config:
-        from_attributes = True
+    verified: bool | None
+    explanation: str | None
+    review_status: str
+    reviewer_note: str | None
+    reviewed_at: dt.datetime | None
 
 
 class PipelineEventOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     agent_name: str
     step: str
     message: str
     payload: dict
     created_at: dt.datetime
 
-    class Config:
-        from_attributes = True
-
-
-class InvestigationOut(BaseModel):
-    reasoning: str
-    hypothesis: str
-    confidence: float
-    risk_level: str
-    llm_used: bool
-
-    class Config:
-        from_attributes = True
-
-
-class ResolutionOut(BaseModel):
-    decision: str
-    action_summary: str
-    suggested_correction: dict | None
-    reviewer_decision: str | None
-    reviewer_note: str | None
-    reviewed_at: dt.datetime | None
-
-    class Config:
-        from_attributes = True
-
 
 class DocumentSummary(BaseModel):
     id: int
-    vendor_name: str
-    total_amount: float
-    currency: str
+    filename: str | None
+    mode: str
     status: str
-    ml_anomaly_score: float | None
-    is_ml_outlier: bool
+    line_count: int
+    inconsistency_count: int
+    pending_count: int
     created_at: dt.datetime
-    violation_count: int
-
-    class Config:
-        from_attributes = True
 
 
 class DocumentDetail(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
-    source_filename: str | None
-    vendor_name: str
-    tax_id: str | None
-    po_number: str | None
-    currency: str
-    document_creation_date: dt.datetime | None
-    transaction_date: dt.datetime | None
-    delivery_date: dt.datetime | None
-    contract_end_date: dt.datetime | None
-    submission_date: dt.datetime | None
-    processing_date: dt.datetime | None
-    line_items: list[dict]
-    tax_amount: float
-    discount_amount: float
-    total_amount: float
+    filename: str | None
+    text: str
+    line_count: int
+    mode: str
     status: str
-    ml_anomaly_score: float | None
-    is_ml_outlier: bool
+    llm_input_tokens: int
+    llm_output_tokens: int
+    processing_ms: float
     created_at: dt.datetime
 
-    rule_violations: list[RuleViolationOut]
+    facts: list[FactOut]
+    inconsistencies: list[InconsistencyOut]
     pipeline_events: list[PipelineEventOut]
-    investigation: InvestigationOut | None
-    resolution: ResolutionOut | None
-
-    class Config:
-        from_attributes = True
 
 
 class ReviewDecision(BaseModel):
-    decision: str  # "approved" | "rejected"
+    decision: str  # "confirmed" | "dismissed"
     note: str | None = None
-
-
-class VendorOut(BaseModel):
-    id: int
-    name: str
-    tax_id: str
-    historical_avg_amount: float
-    is_active: bool
-
-    class Config:
-        from_attributes = True
 
 
 class DashboardStats(BaseModel):
     total_documents: int
-    clean_documents: int
-    anomalous_documents: int
-    auto_resolved: int
-    hitl_pending: int
-    hitl_reviewed: int
+    consistent_documents: int
+    inconsistent_documents: int
+    pending_review: int
+    confirmed: int
+    dismissed: int
     llm_enabled: bool
-    violations_by_rule: dict[str, int]
+    model: str
+    inconsistencies_by_kind: dict[str, int]

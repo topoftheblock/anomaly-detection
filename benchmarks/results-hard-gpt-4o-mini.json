@@ -1,0 +1,3431 @@
+{
+  "systems": {
+    "baseline": {
+      "precision": 0.272,
+      "recall": 0.625,
+      "f1": 0.379,
+      "tp": 25,
+      "fp": 67,
+      "fn": 15,
+      "duplicates": 6,
+      "type_accuracy": 0.76,
+      "recall_by_type": {
+        "arithmetic": {
+          "found": 6,
+          "total": 15,
+          "recall": 0.4
+        },
+        "temporal": {
+          "found": 7,
+          "total": 9,
+          "recall": 0.778
+        },
+        "value_conflict": {
+          "found": 6,
+          "total": 6,
+          "recall": 1.0
+        },
+        "count": {
+          "found": 3,
+          "total": 6,
+          "recall": 0.5
+        },
+        "semantic": {
+          "found": 3,
+          "total": 4,
+          "recall": 0.75
+        }
+      },
+      "clean_docs": 7,
+      "clean_docs_with_false_alarm": 7,
+      "exact_docs": 2,
+      "errors": 0,
+      "error_samples": [],
+      "avg_input_tokens": 1242,
+      "avg_output_tokens": 170,
+      "avg_latency_ms": 2995,
+      "est_cost_usd_per_doc": 0.0003
+    },
+    "symbolic": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.947,
+      "tp": 36,
+      "fp": 0,
+      "fn": 4,
+      "duplicates": 2,
+      "type_accuracy": 0.944,
+      "recall_by_type": {
+        "arithmetic": {
+          "found": 15,
+          "total": 15,
+          "recall": 1.0
+        },
+        "temporal": {
+          "found": 9,
+          "total": 9,
+          "recall": 1.0
+        },
+        "value_conflict": {
+          "found": 6,
+          "total": 6,
+          "recall": 1.0
+        },
+        "count": {
+          "found": 6,
+          "total": 6,
+          "recall": 1.0
+        },
+        "semantic": {
+          "found": 0,
+          "total": 4,
+          "recall": 0.0
+        }
+      },
+      "clean_docs": 7,
+      "clean_docs_with_false_alarm": 0,
+      "exact_docs": 26,
+      "errors": 0,
+      "error_samples": [],
+      "avg_input_tokens": 0,
+      "avg_output_tokens": 0,
+      "avg_latency_ms": 1426,
+      "est_cost_usd_per_doc": 0.0
+    },
+    "neurosymbolic": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1": 0.974,
+      "tp": 38,
+      "fp": 0,
+      "fn": 2,
+      "duplicates": 2,
+      "type_accuracy": 0.947,
+      "recall_by_type": {
+        "arithmetic": {
+          "found": 15,
+          "total": 15,
+          "recall": 1.0
+        },
+        "temporal": {
+          "found": 9,
+          "total": 9,
+          "recall": 1.0
+        },
+        "value_conflict": {
+          "found": 6,
+          "total": 6,
+          "recall": 1.0
+        },
+        "count": {
+          "found": 6,
+          "total": 6,
+          "recall": 1.0
+        },
+        "semantic": {
+          "found": 2,
+          "total": 4,
+          "recall": 0.5
+        }
+      },
+      "clean_docs": 7,
+      "clean_docs_with_false_alarm": 0,
+      "exact_docs": 28,
+      "errors": 0,
+      "error_samples": [],
+      "avg_input_tokens": 3393,
+      "avg_output_tokens": 3200,
+      "avg_latency_ms": 51306,
+      "est_cost_usd_per_doc": 0.0024
+    },
+    "neurosymbolic+verifier": {
+      "precision": 1.0,
+      "recall": 0.925,
+      "f1": 0.961,
+      "tp": 37,
+      "fp": 0,
+      "fn": 3,
+      "duplicates": 2,
+      "type_accuracy": 0.946,
+      "recall_by_type": {
+        "arithmetic": {
+          "found": 15,
+          "total": 15,
+          "recall": 1.0
+        },
+        "temporal": {
+          "found": 9,
+          "total": 9,
+          "recall": 1.0
+        },
+        "value_conflict": {
+          "found": 6,
+          "total": 6,
+          "recall": 1.0
+        },
+        "count": {
+          "found": 6,
+          "total": 6,
+          "recall": 1.0
+        },
+        "semantic": {
+          "found": 1,
+          "total": 4,
+          "recall": 0.25
+        }
+      },
+      "clean_docs": 7,
+      "clean_docs_with_false_alarm": 0,
+      "exact_docs": 27,
+      "errors": 0,
+      "error_samples": [],
+      "avg_input_tokens": 3393,
+      "avg_output_tokens": 3200,
+      "avg_latency_ms": 51306,
+      "est_cost_usd_per_doc": 0.0024
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "doc-7-000",
+      "ground_truth": [
+        {
+          "type": "semantic",
+          "lines": [
+            33,
+            45
+          ],
+          "description": "Claims to be fully paid while an amount is due."
+        },
+        {
+          "type": "count",
+          "lines": [
+            42
+          ],
+          "description": "Stated number of items differs from the line-item table."
+        },
+        {
+          "type": "temporal",
+          "lines": [
+            10,
+            11
+          ],
+          "description": "Delivery date precedes the order date."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                9,
+                10,
+                11,
+                36
+              ],
+              "type": "temporal",
+              "description": "The invoice date (08.07.2026) is after the order date (30.06.2026) and the delivery date (19.06.2026), suggesting an inconsistency in the timeline."
+            },
+            {
+              "lines": [
+                31,
+                32,
+                33,
+                45
+              ],
+              "type": "value_conflict",
+              "description": "The invoice states that it has been settled in full (line 45), yet it lists a grand total of GBP 34,640.82 implying payment is due."
+            },
+            {
+              "lines": [
+                15,
+                24,
+                29
+              ],
+              "type": "arithmetic",
+              "description": "The total amount for items does not correctly sum up to the net total stated (28,867.35)."
+            }
+          ],
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L10 states document.order_date = 2026-06-30, which violates [order_date \u2264 delivery_date] given L11: document.delivery_date = 2026-06-19."
+            },
+            {
+              "lines": [
+                42
+              ],
+              "type": "count",
+              "description": "L42 states document.line_item_count = 13, which violates [line_item_count = number of listed line items (14)]. Consistent value would be 14."
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L11 states document.delivery_date = 2026-06-19, which violates [order_date \u2264 delivery_date] given L10: document.order_date = 2026-06-30."
+            },
+            {
+              "lines": [
+                33,
+                45
+              ],
+              "type": "semantic",
+              "description": "L45 states document.fully_paid = true, which violates [if the document is fully paid, nothing remains owed] given L33: document.total_amount = 34,640.82. Consistent value would be false. (198 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                42
+              ],
+              "type": "count",
+              "description": "L42 states document.line_item_count = 13, which violates [line_item_count = number of listed line items (14)]. Consistent value would be 14."
+            }
+          ],
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L11 states document.delivery_date = 2026-06-19, which violates [order_date \u2264 delivery_date] given L10: document.order_date = 2026-06-30."
+            },
+            {
+              "lines": [
+                33,
+                45
+              ],
+              "type": "semantic",
+              "description": "L45 states document.fully_paid = true, which violates [if the document is fully paid, nothing remains owed] given L33: document.total_amount = 34,640.82. Consistent value would be false. (198 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                42
+              ],
+              "type": "count",
+              "description": "L42 states document.line_item_count = 13, which violates [line_item_count = number of listed line items (14)]. Consistent value would be 14."
+            }
+          ],
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-001",
+      "ground_truth": [
+        {
+          "type": "semantic",
+          "lines": [
+            42,
+            45
+          ],
+          "description": "Claims full delivery but also a backordered item."
+        },
+        {
+          "type": "count",
+          "lines": [
+            41
+          ],
+          "description": "Stated number of items differs from the line-item table."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                32,
+                33,
+                34
+              ],
+              "type": "arithmetic",
+              "description": "The sum of the subtotal (31,996.17) and the VAT (6,399.23) does not match the total amount (38,395.40). The correct total should be 38,395.40."
+            },
+            {
+              "lines": [
+                8,
+                36,
+                37,
+                46
+              ],
+              "type": "temporal",
+              "description": "The invoice date (February 25, 2026) is after the payment due date (March 11, 2026)."
+            },
+            {
+              "lines": [
+                41,
+                34
+              ],
+              "type": "value_conflict",
+              "description": "The invoice states it covers 16 items, but only lists 15 distinct line items."
+            }
+          ],
+          "tp": 1,
+          "fp": 2,
+          "fn": 1,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                41
+              ],
+              "type": "count",
+              "description": "L41 states document.line_item_count = 16, which violates [line_item_count = number of listed line items (15)]."
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                41
+              ],
+              "type": "count",
+              "description": "L41 states document.line_item_count = 16, which violates [line_item_count = number of listed line items (15)]."
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                41
+              ],
+              "type": "count",
+              "description": "L41 states document.line_item_count = 16, which violates [line_item_count = number of listed line items (15)]."
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-002",
+      "ground_truth": [],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                28,
+                30
+              ],
+              "type": "arithmetic",
+              "description": "The total due (EUR 17,829.07) does not match the sum of the amount paid (EUR 8,914.53) and the amount due (EUR 8,914.54). The correct amount due should be EUR 8,914.54 but the sum does not add up to the total."
+            },
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "The order date (July 14, 2026) cannot be later than the delivery date (July 22, 2026), creating a temporal inconsistency."
+            },
+            {
+              "lines": [
+                26,
+                28
+              ],
+              "type": "value_conflict",
+              "description": "The subtotal (EUR 14,982.41) added with VAT (EUR 2,846.66) does not equal the total (EUR 17,829.07). The correct total calculation would yield an inconsistency."
+            }
+          ],
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-003",
+      "ground_truth": [],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                29,
+                32,
+                33,
+                34
+              ],
+              "type": "arithmetic",
+              "description": "The calculations for the grand total and balance due are incorrect based on the net total, discount, and VAT."
+            },
+            {
+              "lines": [
+                45,
+                10,
+                37
+              ],
+              "type": "temporal",
+              "description": "The payment due date (2026-05-15) contradicts the net payment terms (net 45 days from 2026-03-31 which would be 2026-05-15), making it seem like payment should have been handled earlier."
+            }
+          ],
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-004",
+      "ground_truth": [],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                16,
+                28,
+                31
+              ],
+              "type": "arithmetic",
+              "description": "The total amount calculated (12,733.37) does not match the subtotal after discount and tax. The correct total, based on provided figures, should be 12,732.37."
+            },
+            {
+              "lines": [
+                30,
+                31
+              ],
+              "type": "value_conflict",
+              "description": "Sales tax calculated as 10% of net subtotal (11,933.80) is shown as 1,157.58, which is incorrect; it should be 1,193.38."
+            },
+            {
+              "lines": [
+                39,
+                40
+              ],
+              "type": "temporal",
+              "description": "The invoice states all goods were delivered in full on 2026-04-03, but the invoice issue date is 2026-04-17, which implies the goods were delivered before the invoice was issued."
+            }
+          ],
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-005",
+      "ground_truth": [
+        {
+          "type": "count",
+          "lines": [
+            41
+          ],
+          "description": "Stated number of items differs from the line-item table."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                30,
+                31,
+                33
+              ],
+              "type": "arithmetic",
+              "description": "The grand total calculation is incorrect. The net total (18,518.52) minus the discount (555.56) should yield 17,962.96. Adding VAT (3,412.96) to this gives 21,375.92, which is stated as the grand total, but the underlying calculations appear inconsistent."
+            },
+            {
+              "lines": [
+                8,
+                10,
+                11,
+                36
+              ],
+              "type": "temporal",
+              "description": "The invoice date (January 3, 2026) and the due date (February 2, 2026) fit, but the order date (December 21, 2025) and delivery date (December 27, 2025) are inconsistently related if considering the early payment discount which can only apply if paid within 10 days of the order date, and the payment within 30 days should also relate to the invoice date."
+            },
+            {
+              "lines": [
+                11,
+                43
+              ],
+              "type": "temporal",
+              "description": "The delivery date is recorded as December 27, 2025, yet the invoice states that all goods were delivered in full on that day; there is no mention of the partial shipment or how it relates to the invoice, which may contradict the clarity of full delivery."
+            },
+            {
+              "lines": [
+                41,
+                42
+              ],
+              "type": "count",
+              "description": "The statement notes that the invoice covers 12 items, which correctly refers to the items listed, but the discounts and conditions mentioned may imply a different count of items potentially being considered."
+            }
+          ],
+          "tp": 1,
+          "fp": 3,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                41
+              ],
+              "type": "count",
+              "description": "L41 states document.line_item_count = 12, which violates [line_item_count = number of listed line items (13)]."
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                41
+              ],
+              "type": "count",
+              "description": "L41 states document.line_item_count = 12, which violates [line_item_count = number of listed line items (13)]."
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                41
+              ],
+              "type": "count",
+              "description": "L41 states document.line_item_count = 12, which violates [line_item_count = number of listed line items (13)]."
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-006",
+      "ground_truth": [],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                16,
+                29,
+                31
+              ],
+              "type": "arithmetic",
+              "description": "The line item total for item 1 (159.20) and the total calculations do not match the expected total after applying the discount and VAT."
+            },
+            {
+              "lines": [
+                8,
+                28,
+                31
+              ],
+              "type": "arithmetic",
+              "description": "Invoice total (27,899.97) does not match the computed total (Net total - Discount + VAT)."
+            }
+          ],
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-007",
+      "ground_truth": [
+        {
+          "type": "arithmetic",
+          "lines": [
+            27
+          ],
+          "description": "Tax amount does not match the stated tax rate."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                15,
+                26,
+                28
+              ],
+              "type": "arithmetic",
+              "description": "The grand total calculation is incorrect. The net total minus the discount, plus VAT appears incorrect. The correct calculation should be 16,470.60 - 823.53 + 985.76, which equals to 16,632.83. This is inconsistent due to incorrect calculation."
+            },
+            {
+              "lines": [
+                9,
+                10,
+                11,
+                35
+              ],
+              "type": "temporal",
+              "description": "The due date of 07.04.2026 is later than the invoice date of 21.02.2026, which could cause confusion. The invoice date is 21.02.2026, and the delivery is on 17.02.2026, which is before the invoice date. Typically, the invoice date should be on or after the date of order and delivery."
+            },
+            {
+              "lines": [
+                25,
+                26,
+                28
+              ],
+              "type": "arithmetic",
+              "description": "The discount subtracted from the net total does not correspond with the final grand total specified. After applying the discount it should reflect correctly in the grand total."
+            }
+          ],
+          "tp": 0,
+          "fp": 3,
+          "fn": 1,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                25,
+                26,
+                27
+              ],
+              "type": "arithmetic",
+              "description": "L27 states document.tax_rate = 7%, which violates [tax_amount = tax_rate \u00d7 (subtotal \u2212 discount)] given L25: document.subtotal = 16,470.60; L26: document.discount_amount = 823.53; L27: document.tax_amount = 985.76. (200 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                25,
+                26,
+                27
+              ],
+              "type": "arithmetic",
+              "description": "L27 states document.tax_rate = 7%, which violates [tax_amount = tax_rate \u00d7 (subtotal \u2212 discount)] given L25: document.subtotal = 16,470.60; L26: document.discount_amount = 823.53; L27: document.tax_amount = 985.76. (200 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                25,
+                26,
+                27
+              ],
+              "type": "arithmetic",
+              "description": "L27 states document.tax_rate = 7%, which violates [tax_amount = tax_rate \u00d7 (subtotal \u2212 discount)] given L25: document.subtotal = 16,470.60; L26: document.discount_amount = 823.53; L27: document.tax_amount = 985.76. (200 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-008",
+      "ground_truth": [
+        {
+          "type": "arithmetic",
+          "lines": [
+            23
+          ],
+          "description": "Line 8: quantity \u00d7 unit price \u2260 line amount."
+        },
+        {
+          "type": "semantic",
+          "lines": [
+            28,
+            38
+          ],
+          "description": "Claims prices include VAT while VAT is added on top."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                27,
+                28,
+                29,
+                30,
+                31
+              ],
+              "type": "arithmetic",
+              "description": "The total amount due (EUR 10,696.02) does not match the subtotal (17,976.50) plus VAT (3,415.53) minus less deposit (10,696.01); it should be EUR 10,695.01."
+            },
+            {
+              "lines": [
+                38,
+                42
+              ],
+              "type": "value_conflict",
+              "description": "The statement 'All prices shown already include VAT' contradicts 'Prices are stated exclusive of VAT'."
+            },
+            {
+              "lines": [
+                34,
+                40
+              ],
+              "type": "temporal",
+              "description": "Payment due by May 15, 2026 contradicts the payment terms stating 'payable within 14 days', giving an earlier due date of May 15 being inconsistent with the 'Invoice Date' of May 1."
+            }
+          ],
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                23
+              ],
+              "type": "arithmetic",
+              "description": "L23 states line_item:8.quantity = 12, which violates [line_item:8: amount = quantity \u00d7 unit_price] given L23: line_item:8.unit_price = 43.65; L23: line_item:8.amount = 476.16. (200 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                23
+              ],
+              "type": "arithmetic",
+              "description": "L23 states line_item:8.unit_price = 43.65, which violates [line_item:8: amount = quantity \u00d7 unit_price] given L23: line_item:8.quantity = 12; L23: line_item:8.amount = 476.16. (172 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                28,
+                38
+              ],
+              "type": "semantic",
+              "description": "L38 states document.prices_include_tax = true, which violates [if prices include tax, the total equals the (discounted) sum of prices; total_amount = subtotal \u2212 discount + tax_amount] given L28: document.tax_amount = 3,415.53. (28 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                23
+              ],
+              "type": "arithmetic",
+              "description": "L23 states line_item:8.unit_price = 43.65, which violates [line_item:8: amount = quantity \u00d7 unit_price] given L23: line_item:8.quantity = 12; L23: line_item:8.amount = 476.16. (172 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-009",
+      "ground_truth": [
+        {
+          "type": "semantic",
+          "lines": [
+            38,
+            42
+          ],
+          "description": "Claims to be the final invoice but announces a further invoice."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                27,
+                28,
+                29,
+                30
+              ],
+              "type": "arithmetic",
+              "description": "The total due of EUR 18,392.89 does not match the calculation after applying the discount and VAT based on the subtotal."
+            },
+            {
+              "lines": [
+                8,
+                9,
+                33
+              ],
+              "type": "temporal",
+              "description": "The invoice date (March 13, 2026) is after the due date (April 12, 2026), which is not a typical scenario."
+            },
+            {
+              "lines": [
+                38,
+                42
+              ],
+              "type": "semantic",
+              "description": "Statement 38 indicates that a further invoice will follow, while statement 42 claims this is the final invoice for the order, creating a contradiction."
+            },
+            {
+              "lines": [
+                18,
+                19
+              ],
+              "type": "arithmetic",
+              "description": "The values for the quantities and unit prices for item 3 (Software licence, annual \u2013 lot 43) do not add up correctly to the amount specified (6,609.99), indicating a calculation error."
+            },
+            {
+              "lines": [
+                20,
+                21,
+                22,
+                23
+              ],
+              "type": "arithmetic",
+              "description": "The sum of the amounts for the listed items does not match the subtotal of 18,094.34, indicating an arithmetic inconsistency."
+            }
+          ],
+          "tp": 1,
+          "fp": 4,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-010",
+      "ground_truth": [],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                31,
+                32,
+                33,
+                34,
+                35
+              ],
+              "type": "arithmetic",
+              "description": "The total amount calculated (USD 34,520.76) does not match the subtotal and tax calculations when the deposit is considered."
+            },
+            {
+              "lines": [
+                33,
+                35
+              ],
+              "type": "value_conflict",
+              "description": "The balance due (USD 17,260.38) conflicts with the total (USD 34,520.76) minus the deposit (USD 17,260.38) which equals USD 17,260.38, but cannot be the same as the subtotal after tax."
+            },
+            {
+              "lines": [
+                42,
+                43
+              ],
+              "type": "temporal",
+              "description": "The invoice states that all goods were delivered in full on 2026-04-27 and covers 14 items under PO-9064, however, items listed add up to more than 14 if counted correctly."
+            }
+          ],
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-011",
+      "ground_truth": [],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                32,
+                33,
+                34,
+                35,
+                36,
+                37
+              ],
+              "type": "arithmetic",
+              "description": "The total amount calculated after applying the discount and adding VAT does not match the balance due."
+            },
+            {
+              "lines": [
+                21,
+                24,
+                27,
+                30,
+                12
+              ],
+              "type": "count",
+              "description": "The item descriptions state the quantity for various items, but the total number of distinct items on the invoice is inconsistent with how they're counted in line 46."
+            },
+            {
+              "lines": [
+                46,
+                1
+              ],
+              "type": "semantic",
+              "description": "The invoice claims to cover 15 items delivered, but the count of distinct line items listed is only 14 (including duplicates)."
+            }
+          ],
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-012",
+      "ground_truth": [
+        {
+          "type": "count",
+          "lines": [
+            40
+          ],
+          "description": "Stated number of items differs from the line-item table."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                28,
+                30
+              ],
+              "type": "arithmetic",
+              "description": "The subtotal (18,181.58) plus sales tax (1,818.16) equals 19,999.74, but the sales tax percentage stated is 10%. This implies an inconsistency in the sales tax calculation."
+            },
+            {
+              "lines": [
+                10,
+                11,
+                39
+              ],
+              "type": "temporal",
+              "description": "The invoice date (08.08.2026) and the delivery date (08.08.2026) suggest delivery occurred on the issue date, which is atypical for invoice processing and contradicts the notion of delivery being complete."
+            },
+            {
+              "lines": [
+                38,
+                40
+              ],
+              "type": "count",
+              "description": "The document mentions '10 items' were delivered under purchase order PO-6636, but when totaled, there are 11 line items listed in the invoice."
+            }
+          ],
+          "tp": 1,
+          "fp": 2,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                40
+              ],
+              "type": "count",
+              "description": "L40 states document.line_item_count = 10, which violates [line_item_count = number of listed line items (11)]."
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                40
+              ],
+              "type": "count",
+              "description": "L40 states document.line_item_count = 10, which violates [line_item_count = number of listed line items (11)]."
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                40
+              ],
+              "type": "count",
+              "description": "L40 states document.line_item_count = 10, which violates [line_item_count = number of listed line items (11)]."
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-013",
+      "ground_truth": [],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                26,
+                29,
+                30,
+                31
+              ],
+              "type": "arithmetic",
+              "description": "The calculated totals are inconsistent; the total after discounts and tax does not match the amount due when considering amount paid."
+            },
+            {
+              "lines": [
+                8,
+                9
+              ],
+              "type": "temporal",
+              "description": "The invoice date is in the future relative to the date of order and date of delivery."
+            },
+            {
+              "lines": [
+                28,
+                30
+              ],
+              "type": "arithmetic",
+              "description": "Sales tax should be calculated on the net total after the discount, which does not match the given sales tax figure."
+            },
+            {
+              "lines": [
+                39,
+                42
+              ],
+              "type": "value_conflict",
+              "description": "The statement about delivery 'in full' conflicts with the mention of a 'remaining balance' to be paid."
+            }
+          ],
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [],
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-014",
+      "ground_truth": [
+        {
+          "type": "arithmetic",
+          "lines": [
+            34
+          ],
+          "description": "Tax amount does not match the stated tax rate."
+        },
+        {
+          "type": "temporal",
+          "lines": [
+            10,
+            11
+          ],
+          "description": "Delivery date precedes the order date."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "The order date is after the delivery date."
+            },
+            {
+              "lines": [
+                32,
+                33,
+                34,
+                35,
+                36,
+                37
+              ],
+              "type": "arithmetic",
+              "description": "The subtotal, discount, and VAT calculations do not match the grand total and the amount paid - balance due calculation is inconsistent."
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L10 states document.order_date = 2025-12-27, which violates [order_date \u2264 delivery_date] given L11: document.delivery_date = 2025-12-16. (2 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                32,
+                33,
+                34
+              ],
+              "type": "arithmetic",
+              "description": "L34 states document.tax_rate = 20%, which violates [tax_amount = tax_rate \u00d7 (subtotal \u2212 discount)] given L32: document.subtotal = 32,373.28; L33: document.discount_amount = 1,618.66; L34: document.tax_amount = 5,535.83. (198 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L10 states document.order_date = 2025-12-27, which violates [order_date \u2264 delivery_date] given L11: document.delivery_date = 2025-12-16. (2 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                32,
+                33,
+                34,
+                35
+              ],
+              "type": "arithmetic",
+              "description": "L34 states document.tax_rate = 20%, which violates [tax_amount = tax_rate \u00d7 (subtotal \u2212 discount); total_amount = subtotal \u2212 discount + tax_amount] given L32: document.subtotal = 32,373.28; L33: document.discount_amount = 1,618.66; L35: document.total_amount = 36,290.45. (198 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L10 states document.order_date = 2025-12-27, which violates [order_date \u2264 delivery_date] given L11: document.delivery_date = 2025-12-16. (2 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                32,
+                33,
+                34,
+                35
+              ],
+              "type": "arithmetic",
+              "description": "L34 states document.tax_rate = 20%, which violates [tax_amount = tax_rate \u00d7 (subtotal \u2212 discount); total_amount = subtotal \u2212 discount + tax_amount] given L32: document.subtotal = 32,373.28; L33: document.discount_amount = 1,618.66; L35: document.total_amount = 36,290.45. (198 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-015",
+      "ground_truth": [
+        {
+          "type": "arithmetic",
+          "lines": [
+            23
+          ],
+          "description": "Line 8: quantity \u00d7 unit price \u2260 line amount."
+        },
+        {
+          "type": "value_conflict",
+          "lines": [
+            13,
+            41
+          ],
+          "description": "Amount restated in a different currency."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                30,
+                32,
+                33
+              ],
+              "type": "arithmetic",
+              "description": "Subtotal + VAT does not match total amount."
+            },
+            {
+              "lines": [
+                30,
+                33
+              ],
+              "type": "arithmetic",
+              "description": "Subtotal of 24,079.48 minus deposit of 14,327.29 does not equal balance due."
+            },
+            {
+              "lines": [
+                41
+              ],
+              "type": "value_conflict",
+              "description": "Total amount is given in EUR but instructions state to transfer in USD."
+            },
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "Date of order is after the date of delivery."
+            },
+            {
+              "lines": [
+                52
+              ],
+              "type": "temporal",
+              "description": "Complaints must be notified within 8 days of receipt but delivery date is 28.02.2026 and invoice date is 24.03.2026."
+            }
+          ],
+          "tp": 1,
+          "fp": 4,
+          "fn": 1,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                13,
+                41
+              ],
+              "type": "value_conflict",
+              "description": "document.currency is stated as USD on L41 but as EUR elsewhere (L13: document.currency = EUR). (3 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                23
+              ],
+              "type": "arithmetic",
+              "description": "L23 states line_item:8.amount = 3,886.12, which violates [line_item:8: amount = quantity \u00d7 unit_price] given L23: line_item:8.quantity = 28; L23: line_item:8.unit_price = 124.91."
+            },
+            {
+              "lines": [
+                32,
+                41
+              ],
+              "type": "value_conflict",
+              "description": "document.total_amount is stated as 14,327.29 on L41 but as 28,654.58 elsewhere (L32: document.total_amount = 28,654.58). (196 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                13,
+                41
+              ],
+              "type": "value_conflict",
+              "description": "document.currency is stated as USD on L41 but as EUR elsewhere (L13: document.currency = EUR). (3 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                23
+              ],
+              "type": "arithmetic",
+              "description": "L23 states line_item:8.unit_price = 124.91, which violates [line_item:8: amount = quantity \u00d7 unit_price] given L23: line_item:8.quantity = 28; L23: line_item:8.amount = 3,886.12. (2 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                32,
+                41
+              ],
+              "type": "value_conflict",
+              "description": "document.total_amount is stated as 14,327.29 on L41 but as 28,654.58 elsewhere (L32: document.total_amount = 28,654.58). (195 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                13,
+                41
+              ],
+              "type": "value_conflict",
+              "description": "document.currency is stated as USD on L41 but as EUR elsewhere (L13: document.currency = EUR). (3 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                23
+              ],
+              "type": "arithmetic",
+              "description": "L23 states line_item:8.unit_price = 124.91, which violates [line_item:8: amount = quantity \u00d7 unit_price] given L23: line_item:8.quantity = 28; L23: line_item:8.amount = 3,886.12. (2 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                32,
+                41
+              ],
+              "type": "value_conflict",
+              "description": "document.total_amount is stated as 14,327.29 on L41 but as 28,654.58 elsewhere (L32: document.total_amount = 28,654.58). (195 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-016",
+      "ground_truth": [
+        {
+          "type": "arithmetic",
+          "lines": [
+            32
+          ],
+          "description": "Stated total does not equal subtotal \u2212 discount + tax."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                29,
+                30,
+                31,
+                32,
+                40
+              ],
+              "type": "arithmetic",
+              "description": "The calculated total after applying the discount and tax does not match the stated total. Calculating from the subtotal (36,810.76 - 1,104.32 for discount + 10% sales tax on 35,706.44 results in 3,570.64, total should be 39,277.08, but is stated as 9,277.08. "
+            },
+            {
+              "lines": [
+                32,
+                40
+              ],
+              "type": "value_conflict",
+              "description": "The total amount stated in the invoice (USD 9,277.08) conflicts with the amount requested for transfer (USD 39,277.08)."
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                32,
+                40
+              ],
+              "type": "value_conflict",
+              "description": "document.total_amount is stated as 9,277.08 on L32 but as 39,277.08 elsewhere (L40: document.total_amount = 39,277.08). (200 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                32,
+                40
+              ],
+              "type": "value_conflict",
+              "description": "document.total_amount is stated as 9,277.08 on L32 but as 39,277.08 elsewhere (L40: document.total_amount = 39,277.08). (200 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                32,
+                40
+              ],
+              "type": "value_conflict",
+              "description": "document.total_amount is stated as 9,277.08 on L32 but as 39,277.08 elsewhere (L40: document.total_amount = 39,277.08). (200 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-017",
+      "ground_truth": [
+        {
+          "type": "arithmetic",
+          "lines": [
+            19
+          ],
+          "description": "Line 4: quantity \u00d7 unit price \u2260 line amount."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                29,
+                30,
+                31
+              ],
+              "type": "arithmetic",
+              "description": "Subtotal (20,975.76) + VAT (4,195.15) does not equal Total (25,170.91)."
+            },
+            {
+              "lines": [
+                8,
+                9
+              ],
+              "type": "temporal",
+              "description": "Invoice number (INV-2026-1017) suggests 2026, but the issue date is June 18, 2026, which is in the future from the current date."
+            },
+            {
+              "lines": [
+                33,
+                34
+              ],
+              "type": "temporal",
+              "description": "Payment due by August 2, 2026, conflicts with the invoice being in 2026."
+            },
+            {
+              "lines": [
+                38
+              ],
+              "type": "count",
+              "description": "Invoice states it covers 12 items, but there are 11 items listed."
+            }
+          ],
+          "tp": 0,
+          "fp": 4,
+          "fn": 1,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                19
+              ],
+              "type": "arithmetic",
+              "description": "L19 states line_item:4.quantity = 4, which violates [line_item:4: amount = quantity \u00d7 unit_price] given L19: line_item:4.unit_price = 56.42; L19: line_item:4.amount = 180.56. (200 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                19
+              ],
+              "type": "arithmetic",
+              "description": "L19 states line_item:4.unit_price = 56.42, which violates [line_item:4: amount = quantity \u00d7 unit_price] given L19: line_item:4.quantity = 4; L19: line_item:4.amount = 180.56. (200 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                19
+              ],
+              "type": "arithmetic",
+              "description": "L19 states line_item:4.unit_price = 56.42, which violates [line_item:4: amount = quantity \u00d7 unit_price] given L19: line_item:4.quantity = 4; L19: line_item:4.amount = 180.56. (200 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-018",
+      "ground_truth": [
+        {
+          "type": "temporal",
+          "lines": [
+            10,
+            11
+          ],
+          "description": "Delivery date precedes the order date."
+        },
+        {
+          "type": "value_conflict",
+          "lines": [
+            13,
+            43
+          ],
+          "description": "Amount restated in a different currency."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                34,
+                43
+              ],
+              "type": "value_conflict",
+              "description": "The total amount is listed as EUR 55,601.56 in the Total line, but the payment instruction states to transfer it in USD 55,601.56."
+            },
+            {
+              "lines": [
+                10,
+                11,
+                37
+              ],
+              "type": "temporal",
+              "description": "The order date (2026-09-02) is after the delivery date (2026-08-29), which is illogical."
+            },
+            {
+              "lines": [
+                16,
+                20,
+                22,
+                23,
+                24,
+                28,
+                29,
+                30
+              ],
+              "type": "arithmetic",
+              "description": "The line amounts do not correctly sum to the subtotal (46,724.00) highlighted in the document."
+            }
+          ],
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L11 states document.delivery_date = 2026-08-29, which violates [order_date \u2264 delivery_date] given L10: document.order_date = 2026-09-02."
+            },
+            {
+              "lines": [
+                13,
+                43
+              ],
+              "type": "value_conflict",
+              "description": "document.currency is stated as USD on L43 but as EUR elsewhere (L13: document.currency = EUR). (2 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L11 states document.delivery_date = 2026-08-29, which violates [order_date \u2264 delivery_date] given L10: document.order_date = 2026-09-02."
+            },
+            {
+              "lines": [
+                13,
+                43
+              ],
+              "type": "value_conflict",
+              "description": "document.currency is stated as USD on L43 but as EUR elsewhere (L13: document.currency = EUR). (2 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L11 states document.delivery_date = 2026-08-29, which violates [order_date \u2264 delivery_date] given L10: document.order_date = 2026-09-02."
+            },
+            {
+              "lines": [
+                13,
+                43
+              ],
+              "type": "value_conflict",
+              "description": "document.currency is stated as USD on L43 but as EUR elsewhere (L13: document.currency = EUR). (2 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-019",
+      "ground_truth": [
+        {
+          "type": "value_conflict",
+          "lines": [
+            13,
+            38
+          ],
+          "description": "Amount restated in a different currency."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                25,
+                27
+              ],
+              "type": "arithmetic",
+              "description": "The net total, sales tax, and grand total do not correctly add up. Net total (16,230.92) + Sales tax (1,623.09) = 17,853.01, but stated grand total is 17,854.01."
+            },
+            {
+              "lines": [
+                28,
+                29
+              ],
+              "type": "value_conflict",
+              "description": "The balance due (14,283.21) is not consistent with the grand total after the deposit (17,854.01 - 3,570.80 = 14,283.21), but the document should reflect the correct arithmetic and it does not."
+            },
+            {
+              "lines": [
+                38,
+                39
+              ],
+              "type": "value_conflict",
+              "description": "The payment amount stated in the notes (EUR 14,283.21) conflicts with the balance due stated in the invoice (USD 14,283.21). The currency is not consistent."
+            },
+            {
+              "lines": [
+                31,
+                32
+              ],
+              "type": "temporal",
+              "description": "The payment due date (2026-08-06) does not align with the terms which state 'payable within 30 days' from the invoice date (2026-07-07), which would imply a payment due date of 2026-08-06, thus this is consistent but potentially misleading."
+            },
+            {
+              "lines": [
+                46,
+                48
+              ],
+              "type": "temporal",
+              "description": "The complaints due to visible damage must be raised within 5 days of delivery (by 2026-06-26), while obvious defects must be notified within 8 days of receipt, which can create confusion, as the receipt date is not precisely defined."
+            }
+          ],
+          "tp": 1,
+          "fp": 4,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                13,
+                38
+              ],
+              "type": "value_conflict",
+              "description": "document.currency is stated as EUR on L38 but as USD elsewhere (L13: document.currency = USD). (3 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                27,
+                38
+              ],
+              "type": "value_conflict",
+              "description": "document.total_amount is stated as 14,283.21 on L38 but as 17,854.01 elsewhere (L27: document.total_amount = 17,854.01). (197 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                13,
+                38
+              ],
+              "type": "value_conflict",
+              "description": "document.currency is stated as EUR on L38 but as USD elsewhere (L13: document.currency = USD). (3 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                27,
+                38
+              ],
+              "type": "value_conflict",
+              "description": "document.total_amount is stated as 14,283.21 on L38 but as 17,854.01 elsewhere (L27: document.total_amount = 17,854.01). (197 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                13,
+                38
+              ],
+              "type": "value_conflict",
+              "description": "document.currency is stated as EUR on L38 but as USD elsewhere (L13: document.currency = USD). (3 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                27,
+                38
+              ],
+              "type": "value_conflict",
+              "description": "document.total_amount is stated as 14,283.21 on L38 but as 17,854.01 elsewhere (L27: document.total_amount = 17,854.01). (197 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-020",
+      "ground_truth": [
+        {
+          "type": "temporal",
+          "lines": [
+            10,
+            11
+          ],
+          "description": "Delivery date precedes the order date."
+        },
+        {
+          "type": "arithmetic",
+          "lines": [
+            17
+          ],
+          "description": "Line 2: quantity \u00d7 unit price \u2260 line amount."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                8,
+                9,
+                10,
+                11,
+                35
+              ],
+              "type": "temporal",
+              "description": "The date of delivery (04.03.2026) is before the order date (16.03.2026), which is not logical."
+            },
+            {
+              "lines": [
+                29,
+                30,
+                31,
+                32
+              ],
+              "type": "arithmetic",
+              "description": "The total amount calculated (21,923.65) is incorrect based on the subtotal, discount and VAT provided."
+            },
+            {
+              "lines": [
+                38,
+                39
+              ],
+              "type": "count",
+              "description": "The item count listed in notes (12 items) does not match the number of items detailed in the position list (11 items)."
+            }
+          ],
+          "tp": 1,
+          "fp": 2,
+          "fn": 1,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L10 states document.order_date = 2026-03-16, which violates [order_date \u2264 delivery_date] given L11: document.delivery_date = 2026-03-04."
+            },
+            {
+              "lines": [
+                17
+              ],
+              "type": "arithmetic",
+              "description": "L17 states line_item:2.unit_price = 951.13, which violates [line_item:2: amount = quantity \u00d7 unit_price] given L17: line_item:2.quantity = 4; L17: line_item:2.amount = 3,458.64. (199 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L10 states document.order_date = 2026-03-16, which violates [order_date \u2264 delivery_date] given L11: document.delivery_date = 2026-03-04."
+            },
+            {
+              "lines": [
+                17
+              ],
+              "type": "arithmetic",
+              "description": "L17 states line_item:2.quantity = 4, which violates [line_item:2: amount = quantity \u00d7 unit_price] given L17: line_item:2.unit_price = 951.13; L17: line_item:2.amount = 3,458.64. (199 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L10 states document.order_date = 2026-03-16, which violates [order_date \u2264 delivery_date] given L11: document.delivery_date = 2026-03-04."
+            },
+            {
+              "lines": [
+                17
+              ],
+              "type": "arithmetic",
+              "description": "L17 states line_item:2.quantity = 4, which violates [line_item:2: amount = quantity \u00d7 unit_price] given L17: line_item:2.unit_price = 951.13; L17: line_item:2.amount = 3,458.64. (199 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-021",
+      "ground_truth": [
+        {
+          "type": "value_conflict",
+          "lines": [
+            12,
+            45
+          ],
+          "description": "Purchase order number restated differently."
+        },
+        {
+          "type": "temporal",
+          "lines": [
+            36,
+            37
+          ],
+          "description": "Due date is not issue date + payment terms."
+        },
+        {
+          "type": "arithmetic",
+          "lines": [
+            33
+          ],
+          "description": "Tax amount does not match the stated tax rate."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                32,
+                33,
+                34
+              ],
+              "type": "arithmetic",
+              "description": "The subtotal, VAT, and grand total do not add up correctly. Correct calculation should give VAT for subtotal 50,463.78 which yields approximately 9,590.09 for 19% VAT instead of 14,382.18."
+            },
+            {
+              "lines": [
+                12,
+                45
+              ],
+              "type": "value_conflict",
+              "description": "The invoice states that the purchase order is PO-3432 but mentions that this invoice covers items under PO-2343 in line 45."
+            },
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "The date of order is 2026-03-08, which is later than the delivery date of 2026-03-14."
+            },
+            {
+              "lines": [
+                24,
+                26,
+                28,
+                30
+              ],
+              "type": "count",
+              "description": "The counts for Safety gloves (pack of 12) in lines 20, 24, 26, and 28 add up to 39, yet the invoice lists a total of 35 units for this item, which is inconsistent."
+            }
+          ],
+          "tp": 2,
+          "fp": 2,
+          "fn": 1,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                9,
+                36,
+                37
+              ],
+              "type": "temporal",
+              "description": "L9 states document.issue_date = 2026-03-19, which violates [due_date = issue_date + payment_terms_days] given L36: document.payment_terms_days = 14 days; L37: document.due_date = 2026-03-28. Consistent value would be 2026-03-14. (2 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                12,
+                45
+              ],
+              "type": "value_conflict",
+              "description": "document.po_number is stated as 3432 on L12 but as 2343 elsewhere (L45: document.po_number = 2343)."
+            },
+            {
+              "lines": [
+                32,
+                33
+              ],
+              "type": "arithmetic",
+              "description": "L33 states document.tax_rate = 19%, which violates [tax_amount = tax_rate \u00d7 (subtotal \u2212 discount)] given L32: document.subtotal = 50,463.78; L33: document.tax_amount = 14,382.18. Consistent value would be 28.5%. (197 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                9,
+                36,
+                37
+              ],
+              "type": "temporal",
+              "description": "L36 states document.payment_terms_days = 14 days, which violates [due_date = issue_date + payment_terms_days] given L9: document.issue_date = 2026-03-19; L37: document.due_date = 2026-03-28. Consistent value would be 9 days. (2 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                12,
+                45
+              ],
+              "type": "value_conflict",
+              "description": "document.po_number is stated as 3432 on L12 but as 2343 elsewhere (L45: document.po_number = 2343)."
+            },
+            {
+              "lines": [
+                32,
+                33
+              ],
+              "type": "arithmetic",
+              "description": "L33 states document.tax_rate = 19%, which violates [tax_amount = tax_rate \u00d7 (subtotal \u2212 discount)] given L32: document.subtotal = 50,463.78; L33: document.tax_amount = 14,382.18. Consistent value would be 28.5%. (197 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                9,
+                36,
+                37
+              ],
+              "type": "temporal",
+              "description": "L36 states document.payment_terms_days = 14 days, which violates [due_date = issue_date + payment_terms_days] given L9: document.issue_date = 2026-03-19; L37: document.due_date = 2026-03-28. Consistent value would be 9 days. (2 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                12,
+                45
+              ],
+              "type": "value_conflict",
+              "description": "document.po_number is stated as 3432 on L12 but as 2343 elsewhere (L45: document.po_number = 2343)."
+            },
+            {
+              "lines": [
+                32,
+                33
+              ],
+              "type": "arithmetic",
+              "description": "L33 states document.tax_rate = 19%, which violates [tax_amount = tax_rate \u00d7 (subtotal \u2212 discount)] given L32: document.subtotal = 50,463.78; L33: document.tax_amount = 14,382.18. Consistent value would be 28.5%. (197 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-022",
+      "ground_truth": [
+        {
+          "type": "value_conflict",
+          "lines": [
+            32,
+            42
+          ],
+          "description": "Payment terms restated differently."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                28,
+                29,
+                30
+              ],
+              "type": "arithmetic",
+              "description": "Total amount does not match the sum of subtotal and VAT."
+            },
+            {
+              "lines": [
+                32,
+                41
+              ],
+              "type": "value_conflict",
+              "description": "Payment terms state net 60 days, but the invoice states invoices are payable within 30 days."
+            },
+            {
+              "lines": [
+                37,
+                41
+              ],
+              "type": "temporal",
+              "description": "Delivery date provided as 2026-07-21 conflicts with previous order reference from 2019-05-12."
+            }
+          ],
+          "tp": 1,
+          "fp": 2,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                32,
+                42
+              ],
+              "type": "value_conflict",
+              "description": "document.payment_terms_days is stated as 30 days on L42 but as 60 days elsewhere (L32: document.payment_terms_days = 60 days). (2 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                32,
+                42
+              ],
+              "type": "value_conflict",
+              "description": "document.payment_terms_days is stated as 30 days on L42 but as 60 days elsewhere (L32: document.payment_terms_days = 60 days). (2 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                32,
+                42
+              ],
+              "type": "value_conflict",
+              "description": "document.payment_terms_days is stated as 30 days on L42 but as 60 days elsewhere (L32: document.payment_terms_days = 60 days). (2 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-023",
+      "ground_truth": [
+        {
+          "type": "arithmetic",
+          "lines": [
+            29
+          ],
+          "description": "Tax amount does not match the stated tax rate."
+        },
+        {
+          "type": "temporal",
+          "lines": [
+            10,
+            11
+          ],
+          "description": "Delivery date precedes the order date."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                11,
+                40
+              ],
+              "type": "temporal",
+              "description": "Delivery Date (2026-03-16) comes before the Order Date (2026-03-28), which is not possible."
+            },
+            {
+              "lines": [
+                27,
+                28,
+                29,
+                30
+              ],
+              "type": "arithmetic",
+              "description": "The total due amount does not match the calculated values: Subtotal (24,003.04) minus Discount (720.09) plus VAT (5,122.25) should equal 28,405.20; these figures need reconciliation."
+            },
+            {
+              "lines": [
+                25,
+                37
+              ],
+              "type": "value_conflict",
+              "description": "The invoice states there are 10 items covered under PO-4125, but it lists 10 line items separately without any indicating that they are part of different orders."
+            }
+          ],
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L10 states document.order_date = 2026-03-28, which violates [order_date \u2264 delivery_date] given L11: document.delivery_date = 2026-03-16. (2 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                27,
+                28,
+                29
+              ],
+              "type": "arithmetic",
+              "description": "L29 states document.tax_rate = 20%, which violates [tax_amount = tax_rate \u00d7 (subtotal \u2212 discount)] given L27: document.subtotal = 24,003.04; L28: document.discount_amount = 720.09; L29: document.tax_amount = 5,122.25. (198 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L10 states document.order_date = 2026-03-28, which violates [order_date \u2264 delivery_date] given L11: document.delivery_date = 2026-03-16. (2 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                27,
+                28,
+                29
+              ],
+              "type": "arithmetic",
+              "description": "L29 states document.tax_rate = 20%, which violates [tax_amount = tax_rate \u00d7 (subtotal \u2212 discount)] given L27: document.subtotal = 24,003.04; L28: document.discount_amount = 720.09; L29: document.tax_amount = 5,122.25. (198 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "L10 states document.order_date = 2026-03-28, which violates [order_date \u2264 delivery_date] given L11: document.delivery_date = 2026-03-16. (2 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                27,
+                28,
+                29
+              ],
+              "type": "arithmetic",
+              "description": "L29 states document.tax_rate = 20%, which violates [tax_amount = tax_rate \u00d7 (subtotal \u2212 discount)] given L27: document.subtotal = 24,003.04; L28: document.discount_amount = 720.09; L29: document.tax_amount = 5,122.25. (198 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-024",
+      "ground_truth": [
+        {
+          "type": "value_conflict",
+          "lines": [
+            13,
+            40
+          ],
+          "description": "Amount restated in a different currency."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                28,
+                29,
+                30,
+                40
+              ],
+              "type": "value_conflict",
+              "description": "The total amount indicated for payment in the document is stated in USD but the preceding total is given in EUR."
+            },
+            {
+              "lines": [
+                29,
+                30,
+                40
+              ],
+              "type": "arithmetic",
+              "description": "The calculated VAT of 4,738.86 EUR does not match with the subtotal of 24,941.36 EUR at 19%."
+            },
+            {
+              "lines": [
+                8,
+                9,
+                10,
+                11,
+                33
+              ],
+              "type": "temporal",
+              "description": "The invoice date is set for 18.03.2026, while the payment due date of 17.04.2026 is intended to be beyond the 30-day payment term from the order date of 07.03.2026."
+            }
+          ],
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                13,
+                40
+              ],
+              "type": "value_conflict",
+              "description": "document.currency is stated as USD on L40 but as EUR elsewhere (L13: document.currency = EUR). (2 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                13,
+                40
+              ],
+              "type": "value_conflict",
+              "description": "document.currency is stated as USD on L40 but as EUR elsewhere (L13: document.currency = EUR). (2 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                13,
+                40
+              ],
+              "type": "value_conflict",
+              "description": "document.currency is stated as USD on L40 but as EUR elsewhere (L13: document.currency = EUR). (2 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-025",
+      "ground_truth": [
+        {
+          "type": "arithmetic",
+          "lines": [
+            33
+          ],
+          "description": "Stated total does not equal subtotal \u2212 discount + tax."
+        },
+        {
+          "type": "arithmetic",
+          "lines": [
+            26
+          ],
+          "description": "Line 11: quantity \u00d7 unit price \u2260 line amount."
+        },
+        {
+          "type": "temporal",
+          "lines": [
+            35,
+            36
+          ],
+          "description": "Due date is not issue date + payment terms."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "type": "arithmetic",
+              "description": "The total due amount is incorrect based on the calculations for subtotal, discount, and sales tax."
+            },
+            {
+              "lines": [
+                9,
+                10,
+                11
+              ],
+              "type": "temporal",
+              "description": "The invoice issue date is after the delivery date."
+            },
+            {
+              "lines": [
+                8,
+                33
+              ],
+              "type": "value_conflict",
+              "description": "The invoice number appears inconsistent with the total amount due, suggesting a possible clerical error."
+            },
+            {
+              "lines": [
+                1
+              ],
+              "type": "semantic",
+              "description": "The heading 'INVOICE' does not provide enough context to indicate clarity on payment or business implications."
+            }
+          ],
+          "tp": 1,
+          "fp": 2,
+          "fn": 2,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                9,
+                35,
+                36
+              ],
+              "type": "temporal",
+              "description": "L36 states document.due_date = 2026-08-26, which violates [due_date = issue_date + payment_terms_days] given L9: document.issue_date = 2026-06-12; L35: document.payment_terms_days = 60 days."
+            },
+            {
+              "lines": [
+                26
+              ],
+              "type": "arithmetic",
+              "description": "L26 states line_item:11.amount = 1,867.92, which violates [line_item:11: amount = quantity \u00d7 unit_price] given L26: line_item:11.quantity = 12; L26: line_item:11.unit_price = 140.09. (4 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "type": "arithmetic",
+              "description": "L30 states document.subtotal = 13,464.22, which violates [total_amount = subtotal \u2212 discount + tax_amount] given L31: document.discount_amount = 673.21; L32: document.tax_amount = 1,279.10; L33: document.total_amount = 34,070.11. (195 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                9,
+                35,
+                36
+              ],
+              "type": "temporal",
+              "description": "L36 states document.due_date = 2026-08-26, which violates [due_date = issue_date + payment_terms_days] given L9: document.issue_date = 2026-06-12; L35: document.payment_terms_days = 60 days."
+            },
+            {
+              "lines": [
+                24,
+                26
+              ],
+              "type": "arithmetic",
+              "description": "L26 states line_item:11.unit_price = 140.09, which violates [line_item:11: amount = quantity \u00d7 unit_price] given L24: line_item:11.quantity = 12; L26: line_item:11.amount = 1,867.92. (14 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "type": "arithmetic",
+              "description": "L33 states document.total_amount = 34,070.11, which violates [total_amount = subtotal \u2212 discount + tax_amount] given L30: document.subtotal = 13,464.22; L31: document.discount_amount = 673.21; L32: document.tax_amount = 1,279.10. (185 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                9,
+                35,
+                36
+              ],
+              "type": "temporal",
+              "description": "L36 states document.due_date = 2026-08-26, which violates [due_date = issue_date + payment_terms_days] given L9: document.issue_date = 2026-06-12; L35: document.payment_terms_days = 60 days."
+            },
+            {
+              "lines": [
+                24,
+                26
+              ],
+              "type": "arithmetic",
+              "description": "L26 states line_item:11.unit_price = 140.09, which violates [line_item:11: amount = quantity \u00d7 unit_price] given L24: line_item:11.quantity = 12; L26: line_item:11.amount = 1,867.92. (14 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "type": "arithmetic",
+              "description": "L33 states document.total_amount = 34,070.11, which violates [total_amount = subtotal \u2212 discount + tax_amount] given L30: document.subtotal = 13,464.22; L31: document.discount_amount = 673.21; L32: document.tax_amount = 1,279.10. (185 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-026",
+      "ground_truth": [
+        {
+          "type": "arithmetic",
+          "lines": [
+            31
+          ],
+          "description": "Stated total does not equal subtotal \u2212 discount + tax."
+        },
+        {
+          "type": "arithmetic",
+          "lines": [
+            17
+          ],
+          "description": "Line 2: quantity \u00d7 unit price \u2260 line amount."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                28,
+                31,
+                38
+              ],
+              "type": "arithmetic",
+              "description": "Total due calculated incorrectly; subtotal minus discount plus tax does not equal total due."
+            },
+            {
+              "lines": [
+                30,
+                31
+              ],
+              "type": "value_conflict",
+              "description": "Sales tax mentioned as 10% of subtotal, but total due does not reflect correct tax calculation."
+            },
+            {
+              "lines": [
+                28,
+                29,
+                30,
+                31
+              ],
+              "type": "arithmetic",
+              "description": "Final calculation appears inconsistent with subtotal, discount, and sales tax total."
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                17
+              ],
+              "type": "arithmetic",
+              "description": "L17 states line_item:2.unit_price = 71.33, which violates [line_item:2: amount = quantity \u00d7 unit_price] given L17: line_item:2.quantity = 10; L17: line_item:2.amount = 792.60. (13 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                31,
+                38
+              ],
+              "type": "value_conflict",
+              "description": "document.total_amount is stated as 46,549.57 on L31 but as 16,549.57 elsewhere (L38: document.total_amount = 16,549.57). (187 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                17
+              ],
+              "type": "arithmetic",
+              "description": "L17 states line_item:2.quantity = 10, which violates [line_item:2: amount = quantity \u00d7 unit_price] given L17: line_item:2.unit_price = 71.33; L17: line_item:2.amount = 792.60. (13 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                31,
+                38
+              ],
+              "type": "value_conflict",
+              "description": "document.total_amount is stated as 46,549.57 on L31 but as 16,549.57 elsewhere (L38: document.total_amount = 16,549.57). (187 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                17
+              ],
+              "type": "arithmetic",
+              "description": "L17 states line_item:2.quantity = 10, which violates [line_item:2: amount = quantity \u00d7 unit_price] given L17: line_item:2.unit_price = 71.33; L17: line_item:2.amount = 792.60. (13 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                31,
+                38
+              ],
+              "type": "value_conflict",
+              "description": "document.total_amount is stated as 46,549.57 on L31 but as 16,549.57 elsewhere (L38: document.total_amount = 16,549.57). (187 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-027",
+      "ground_truth": [
+        {
+          "type": "arithmetic",
+          "lines": [
+            29
+          ],
+          "description": "Line 14: quantity \u00d7 unit price \u2260 line amount."
+        },
+        {
+          "type": "count",
+          "lines": [
+            45
+          ],
+          "description": "Stated number of items differs from the line-item table."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                8,
+                32,
+                35
+              ],
+              "type": "arithmetic",
+              "description": "Total amount of EUR 39,015.10 does not reconcile with the net total of 34,511.37, discount of -1,725.57, and VAT of 6,229.30."
+            },
+            {
+              "lines": [
+                41,
+                46
+              ],
+              "type": "value_conflict",
+              "description": "The invoice states it covers 17 items delivered, but there are 15 line items listed."
+            },
+            {
+              "lines": [
+                32,
+                8,
+                9,
+                46
+              ],
+              "type": "temporal",
+              "description": "The payment terms state payment due by 2026-11-20 (60 days from invoice date), but the invoice date and order dates are in the future relative to the current year (2026)."
+            },
+            {
+              "lines": [
+                53,
+                54
+              ],
+              "type": "semantic",
+              "description": "The warranty period is stated as 24 months from the date of handover, but there is no provided information about the date of handover, which could cause confusion."
+            }
+          ],
+          "tp": 0,
+          "fp": 4,
+          "fn": 2,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                29
+              ],
+              "type": "arithmetic",
+              "description": "L29 states line_item:14.quantity = 32, which violates [line_item:14: amount = quantity \u00d7 unit_price] given L29: line_item:14.unit_price = 74.20; L29: line_item:14.amount = 1,899.52. (199 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                45
+              ],
+              "type": "count",
+              "description": "L45 states document.line_item_count = 17, which violates [line_item_count = number of listed line items (15)]."
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                29
+              ],
+              "type": "arithmetic",
+              "description": "L29 states line_item:14.quantity = 32, which violates [line_item:14: amount = quantity \u00d7 unit_price] given L29: line_item:14.unit_price = 74.20; L29: line_item:14.amount = 1,899.52. (199 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                45
+              ],
+              "type": "count",
+              "description": "L45 states document.line_item_count = 17, which violates [line_item_count = number of listed line items (15)]."
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                29
+              ],
+              "type": "arithmetic",
+              "description": "L29 states line_item:14.quantity = 32, which violates [line_item:14: amount = quantity \u00d7 unit_price] given L29: line_item:14.unit_price = 74.20; L29: line_item:14.amount = 1,899.52. (199 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                45
+              ],
+              "type": "count",
+              "description": "L45 states document.line_item_count = 17, which violates [line_item_count = number of listed line items (15)]."
+            }
+          ],
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-028",
+      "ground_truth": [
+        {
+          "type": "temporal",
+          "lines": [
+            31,
+            32
+          ],
+          "description": "Due date is not issue date + payment terms."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                27,
+                28,
+                29
+              ],
+              "type": "arithmetic",
+              "description": "The sum of Net total (15,876.61) and Sales tax (1,587.66) does not equal the Total amount (17,464.27). Correct total should be 17,464.27."
+            },
+            {
+              "lines": [
+                37,
+                32
+              ],
+              "type": "temporal",
+              "description": "Due Date (2026-01-11) does not align with early payment discount terms (2% discount if paid within 10 days, which would be by 2026-01-12 instead of the due date)."
+            }
+          ],
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                9,
+                31,
+                32
+              ],
+              "type": "temporal",
+              "description": "L31 states document.payment_terms_days = 14 days, which violates [due_date = issue_date + payment_terms_days] given L9: document.issue_date = 2026-01-02; L32: document.due_date = 2026-01-11. (2 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                9,
+                31,
+                32
+              ],
+              "type": "temporal",
+              "description": "L31 states document.payment_terms_days = 14 days, which violates [due_date = issue_date + payment_terms_days] given L9: document.issue_date = 2026-01-02; L32: document.due_date = 2026-01-11. (2 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                9,
+                31,
+                32
+              ],
+              "type": "temporal",
+              "description": "L31 states document.payment_terms_days = 14 days, which violates [due_date = issue_date + payment_terms_days] given L9: document.issue_date = 2026-01-02; L32: document.due_date = 2026-01-11. (2 independent derivations reach this contradiction.)"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "doc_id": "doc-7-029",
+      "ground_truth": [
+        {
+          "type": "arithmetic",
+          "lines": [
+            23
+          ],
+          "description": "Line 8: quantity \u00d7 unit price \u2260 line amount."
+        },
+        {
+          "type": "count",
+          "lines": [
+            39
+          ],
+          "description": "Stated number of items differs from the line-item table."
+        },
+        {
+          "type": "temporal",
+          "lines": [
+            34,
+            35
+          ],
+          "description": "Due date is not issue date + payment terms."
+        }
+      ],
+      "systems": {
+        "baseline": {
+          "predictions": [
+            {
+              "lines": [
+                16,
+                27,
+                30
+              ],
+              "type": "arithmetic",
+              "description": "The individual amounts do not sum correctly to the stated subtotal and grand total."
+            },
+            {
+              "lines": [
+                32,
+                30
+              ],
+              "type": "value_conflict",
+              "description": "The amount due (18,496.15) contradicts the grand total (36,992.30) after deposit consideration."
+            },
+            {
+              "lines": [
+                41,
+                38
+              ],
+              "type": "value_conflict",
+              "description": "The invoice states 11 items were delivered, but the line items count is 10."
+            },
+            {
+              "lines": [
+                9,
+                35
+              ],
+              "type": "temporal",
+              "description": "The issue date is after the payment due date."
+            }
+          ],
+          "tp": 1,
+          "fp": 3,
+          "fn": 2,
+          "error": null
+        },
+        "symbolic": {
+          "predictions": [
+            {
+              "lines": [
+                9,
+                34,
+                35
+              ],
+              "type": "temporal",
+              "description": "L35 states document.due_date = 2026-08-15, which violates [due_date = issue_date + payment_terms_days] given L9: document.issue_date = 2026-07-09; L34: document.payment_terms_days = 30 days."
+            },
+            {
+              "lines": [
+                23
+              ],
+              "type": "arithmetic",
+              "description": "L23 states line_item:8.unit_price = 24.07, which violates [line_item:8: amount = quantity \u00d7 unit_price] given L23: line_item:8.quantity = 12; L23: line_item:8.amount = 262.56. (198 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                39
+              ],
+              "type": "count",
+              "description": "L39 states document.line_item_count = 11, which violates [line_item_count = number of listed line items (10)]."
+            }
+          ],
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic": {
+          "predictions": [
+            {
+              "lines": [
+                9,
+                34,
+                35
+              ],
+              "type": "temporal",
+              "description": "L35 states document.due_date = 2026-08-15, which violates [due_date = issue_date + payment_terms_days] given L9: document.issue_date = 2026-07-09; L34: document.payment_terms_days = 30 days."
+            },
+            {
+              "lines": [
+                23
+              ],
+              "type": "arithmetic",
+              "description": "L23 states line_item:8.unit_price = 24.07, which violates [line_item:8: amount = quantity \u00d7 unit_price] given L23: line_item:8.quantity = 12; L23: line_item:8.amount = 262.56. (198 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                39
+              ],
+              "type": "count",
+              "description": "L39 states document.line_item_count = 11, which violates [line_item_count = number of listed line items (10)]."
+            }
+          ],
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        },
+        "neurosymbolic+verifier": {
+          "predictions": [
+            {
+              "lines": [
+                9,
+                34,
+                35
+              ],
+              "type": "temporal",
+              "description": "L35 states document.due_date = 2026-08-15, which violates [due_date = issue_date + payment_terms_days] given L9: document.issue_date = 2026-07-09; L34: document.payment_terms_days = 30 days."
+            },
+            {
+              "lines": [
+                23
+              ],
+              "type": "arithmetic",
+              "description": "L23 states line_item:8.unit_price = 24.07, which violates [line_item:8: amount = quantity \u00d7 unit_price] given L23: line_item:8.quantity = 12; L23: line_item:8.amount = 262.56. (198 independent derivations reach this contradiction.)"
+            },
+            {
+              "lines": [
+                39
+              ],
+              "type": "count",
+              "description": "L39 states document.line_item_count = 11, which violates [line_item_count = number of listed line items (10)]."
+            }
+          ],
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "error": null
+        }
+      }
+    }
+  ],
+  "config": {
+    "timestamp": "20261103-151326",
+    "model": "gpt-4o-mini",
+    "effort": null,
+    "docs": 30,
+    "seed": 7,
+    "difficulty": "hard",
+    "corpus": "benchmarks/corpus-hard-seed7-n30.json",
+    "documents_with_inconsistencies": 23,
+    "injected_inconsistencies": 40,
+    "wall_time_s": 347.3
+  }
+}

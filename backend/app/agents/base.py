@@ -2,9 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from sqlalchemy.orm import Session
-
 from app import models
+from app.llm import Usage
 
 
 @dataclass
@@ -26,5 +25,5 @@ class Trace:
 
 @dataclass
 class AgentContext:
-    db: Session
-    trace: Trace
+    trace: Trace = field(default_factory=Trace)
+    usage: Usage = field(default_factory=Usage)

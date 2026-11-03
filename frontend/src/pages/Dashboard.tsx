@@ -1,18 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { api } from "../api/client";
-
-const RULE_NAMES: Record<string, string> = {
-  A1: "Date Causality",
-  A2: "Expiration Check",
-  A3: "SLA Violation",
-  B1: "Reconciliation Equation",
-  B2: "Variance Threshold",
-  B3: "Negative Value Check",
-  C1: "Mandatory Field Completeness",
-  C2: "Cross-Reference Validation",
-  C3: "Format Compliance",
-};
+import { StatusBadge } from "../components/StatusBadge";
+import { KIND_LABELS } from "../labels";
 
 function StatCard({ label, value, accent }: { label: string; value: number | string; accent?: string }) {
   return (
@@ -25,93 +15,95 @@ function StatCard({ label, value, accent }: { label: string; value: number | str
 
 export function Dashboard() {
   const { data: stats, isLoading } = useQuery({ queryKey: ["stats"], queryFn: api.stats });
-  const { data: vendors } = useQuery({ queryKey: ["vendors"], queryFn: api.vendors });
+  const { data: docs } = useQuery({ queryKey: ["documents"], queryFn: () => api.documents() });
 
   if (isLoading || !stats) {
     return <p className="text-slate-400">Loading dashboard…</p>;
   }
 
-  const maxRuleCount = Math.max(1, ...Object.values(stats.violations_by_rule));
+  const kinds = Object.entries(stats.inconsistencies_by_kind);
+  const maxKind = Math.max(1, ...kinds.map(([, n]) => n));
 
   return (
     <div className="space-y-8">
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        <StatCard label="Total documents" value={stats.total_documents} />
-        <StatCard label="Clean" value={stats.clean_documents} accent="text-emerald-400" />
-        <StatCard label="Anomalous" value={stats.anomalous_documents} accent="text-amber-400" />
-        <StatCard label="Pending HITL review" value={stats.hitl_pending} accent="text-orange-400" />
+        <StatCard label="Documents analyzed" value={stats.total_documents} />
+        <StatCard label="Consistent" value={stats.consistent_documents} accent="text-emerald-400" />
+        <StatCard label="With inconsistencies" value={stats.inconsistent_documents} accent="text-orange-400" />
+        <StatCard label="Findings to review" value={stats.pending_review} accent="text-violet-300" />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
-          <h2 className="mb-4 text-sm font-semibold text-slate-100">Rule violations by category</h2>
+          <h2 className="mb-4 text-sm font-semibold text-slate-100">Findings by kind</h2>
           <div className="space-y-2">
-            {Object.entries(stats.violations_by_rule).length === 0 && (
-              <p className="text-sm text-slate-500">No violations recorded yet.</p>
-            )}
-            {Object.entries(stats.violations_by_rule).map(([code, count]) => (
-              <div key={code} className="flex items-center gap-3">
-                <span className="w-10 shrink-0 font-mono text-xs text-slate-400">{code}</span>
+            {kinds.length === 0 && <p className="text-sm text-slate-500">No inconsistencies found yet.</p>}
+            {kinds.map(([kind, count]) => (
+              <div key={kind} className="flex items-center gap-3">
+                <span className="w-40 shrink-0 truncate text-xs text-slate-400">{KIND_LABELS[kind] ?? kind}</span>
                 <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-800">
-                  <div
-                    className="h-full rounded-full bg-amber-500"
-                    style={{ width: `${(count / maxRuleCount) * 100}%` }}
-                  />
+                  <div className="h-full rounded-full bg-violet-500" style={{ width: `${(count / maxKind) * 100}%` }} />
                 </div>
                 <span className="w-6 shrink-0 text-right text-xs text-slate-400">{count}</span>
-                <span className="w-44 shrink-0 truncate text-xs text-slate-500">{RULE_NAMES[code]}</span>
               </div>
             ))}
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
-          <h2 className="mb-4 text-sm font-semibold text-slate-100">Resolution pipeline</h2>
-          <ul className="space-y-3 text-sm">
-            <li className="flex justify-between">
-              <span className="text-slate-400">Auto-resolved by Resolution Agent</span>
-              <span className="font-medium text-sky-300">{stats.auto_resolved}</span>
+          <h2 className="mb-4 text-sm font-semibold text-slate-100">How it works</h2>
+          <ol className="space-y-2 text-sm text-slate-400">
+            <li>
+              <span className="text-pink-300">Extraction Agent</span> — an LLM reads every value and claim as a typed
+              fact tied to its line. It never computes or reconciles.
             </li>
-            <li className="flex justify-between">
-              <span className="text-slate-400">Awaiting human-in-the-loop review</span>
-              <span className="font-medium text-orange-300">{stats.hitl_pending}</span>
+            <li>
+              <span className="text-amber-300">Reasoner Agent</span> — Z3 checks the facts against accounting and date
+              axioms and proves which minimal sets of statements cannot all be true.
             </li>
-            <li className="flex justify-between">
-              <span className="text-slate-400">Reviewed by human analyst</span>
-              <span className="font-medium text-violet-300">{stats.hitl_reviewed}</span>
+            <li>
+              <span className="text-emerald-300">Verifier Agent</span> — an LLM rejects candidates caused by misreads
+              and explains the rest.
             </li>
-          </ul>
-          <Link
-            to="/anomalies"
-            className="mt-5 inline-block rounded-md bg-violet-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-violet-500"
-          >
-            Go to anomaly queue →
-          </Link>
+          </ol>
+          <div className="mt-4 flex gap-4 text-sm text-slate-400">
+            <span>
+              Confirmed by reviewers: <span className="text-emerald-300">{stats.confirmed}</span>
+            </span>
+            <span>
+              Dismissed: <span className="text-slate-300">{stats.dismissed}</span>
+            </span>
+          </div>
         </div>
       </div>
 
       <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
-        <h2 className="mb-4 text-sm font-semibold text-slate-100">Master vendor database</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="text-xs uppercase tracking-wide text-slate-500">
-                <th className="pb-2">Vendor</th>
-                <th className="pb-2">Tax ID</th>
-                <th className="pb-2">Historical avg. invoice</th>
-              </tr>
-            </thead>
-            <tbody>
-              {vendors?.map((v) => (
-                <tr key={v.id} className="border-t border-slate-800">
-                  <td className="py-2 text-slate-200">{v.name}</td>
-                  <td className="py-2 font-mono text-xs text-slate-400">{v.tax_id}</td>
-                  <td className="py-2 text-slate-300">€{v.historical_avg_amount.toFixed(2)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-slate-100">Recent documents</h2>
+          <Link to="/analyze" className="text-sm text-violet-300 hover:underline">
+            Analyze a document →
+          </Link>
         </div>
+        <table className="w-full text-left text-sm">
+          <tbody>
+            {docs?.slice(0, 8).map((d) => (
+              <tr key={d.id} className="border-t border-slate-800">
+                <td className="py-2">
+                  <Link to={`/documents/${d.id}`} className="text-violet-300 hover:underline">
+                    {d.filename ?? `Document #${d.id}`}
+                  </Link>
+                </td>
+                <td className="py-2 text-xs text-slate-500">{d.mode}</td>
+                <td className="py-2 text-slate-300">
+                  {d.inconsistency_count} finding{d.inconsistency_count === 1 ? "" : "s"}
+                </td>
+                <td className="py-2 text-right">
+                  <StatusBadge status={d.status} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

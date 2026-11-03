@@ -2,11 +2,11 @@ import type { PipelineEvent } from "../types";
 
 const AGENT_COLORS: Record<string, string> = {
   "Orchestrator Agent": "border-violet-500 bg-violet-500/10",
-  "Parsing & Extraction Agent": "border-sky-500 bg-sky-500/10",
-  "Rule & ML Detector Agent": "border-amber-500 bg-amber-500/10",
-  "Investigator/Explainer Agent": "border-pink-500 bg-pink-500/10",
-  "Resolution/Action Agent": "border-emerald-500 bg-emerald-500/10",
-  "Human Analyst (HITL)": "border-slate-400 bg-slate-400/10",
+  "Parsing Agent": "border-sky-500 bg-sky-500/10",
+  "Extraction Agent": "border-pink-500 bg-pink-500/10",
+  "Reasoner Agent": "border-amber-500 bg-amber-500/10",
+  "Verifier Agent": "border-emerald-500 bg-emerald-500/10",
+  "Human Reviewer": "border-slate-400 bg-slate-400/10",
 };
 
 export function AgentTraceTimeline({ events }: { events: PipelineEvent[] }) {

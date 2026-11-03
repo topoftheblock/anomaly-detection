@@ -1,17 +1,20 @@
 import type {
+  BenchmarkReport,
   DashboardStats,
   DocumentDetail,
-  DocumentIngestPayload,
   DocumentSummary,
-  Vendor,
+  Inconsistency,
+  Mode,
+  SampleDocument,
 } from "../types";
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const isForm = init?.body instanceof FormData;
   const res = await fetch(`${BASE_URL}${path}`, {
-    headers: { "Content-Type": "application/json" },
     ...init,
+    headers: isForm ? init?.headers : { "Content-Type": "application/json", ...init?.headers },
   });
   if (!res.ok) {
     const body = await res.text();
@@ -21,22 +24,27 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  health: () => request<{ status: string; llm_enabled: boolean }>("/health"),
+  health: () => request<{ status: string; llm_enabled: boolean; model: string }>("/health"),
   stats: () => request<DashboardStats>("/stats/dashboard"),
-  vendors: () => request<Vendor[]>("/vendors"),
   documents: (status?: string) =>
     request<DocumentSummary[]>(`/documents${status ? `?status=${status}` : ""}`),
   document: (id: number) => request<DocumentDetail>(`/documents/${id}`),
-  ingest: (payload: DocumentIngestPayload) =>
-    request<DocumentDetail>("/documents/ingest", {
+  submitText: (text: string, filename: string | null, mode: Mode) =>
+    request<DocumentDetail>("/documents", {
       method: "POST",
-      body: JSON.stringify(payload),
+      body: JSON.stringify({ text, filename, mode }),
     }),
-  anomalies: (pendingOnly = false) =>
-    request<DocumentSummary[]>(`/anomalies${pendingOnly ? "?pending_only=true" : ""}`),
-  review: (id: number, decision: "approved" | "rejected", note?: string) =>
-    request<DocumentDetail>(`/anomalies/${id}/review`, {
+  uploadFile: (file: File, mode: Mode) => {
+    const form = new FormData();
+    form.append("file", file);
+    form.append("mode", mode);
+    return request<DocumentDetail>("/documents/upload", { method: "POST", body: form });
+  },
+  review: (id: number, decision: "confirmed" | "dismissed", note?: string) =>
+    request<Inconsistency>(`/inconsistencies/${id}/review`, {
       method: "POST",
       body: JSON.stringify({ decision, note }),
     }),
+  sample: (injections: number) => request<SampleDocument>(`/benchmark/sample?injections=${injections}`),
+  benchmark: () => request<BenchmarkReport>("/benchmark/latest"),
 };

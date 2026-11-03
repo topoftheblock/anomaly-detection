@@ -2,18 +2,19 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import models
-from app.agents.ml_model import build_feature_rows, ml_model
+from app.config import settings
 from app.database import Base, SessionLocal, engine
-from app.routers import anomalies, documents, stats, vendors
+from app.routers import benchmark, documents, inconsistencies, stats
 from app.seed_data import seed
 
 app = FastAPI(
-    title="Agentic AI Anomaly Detection",
+    title="Neurosymbolic Document Consistency Checker",
     description=(
-        "Multi-agent document anomaly detection swarm: deterministic rules, an Isolation Forest "
-        "ML baseline, and an LLM-driven Investigator/Resolution agent pair with human-in-the-loop review."
+        "Finds inconsistencies in business documents: an LLM extracts typed facts, a Z3-based reasoner "
+        "proves which statements contradict each other under accounting and date axioms, and an LLM "
+        "verifier filters extraction errors. Includes a benchmark against plain LLM prompting."
     ),
-    version="0.1.0",
+    version="0.2.0",
 )
 
 app.add_middleware(
@@ -25,33 +26,22 @@ app.add_middleware(
 )
 
 app.include_router(documents.router)
-app.include_router(anomalies.router)
-app.include_router(vendors.router)
+app.include_router(inconsistencies.router)
 app.include_router(stats.router)
+app.include_router(benchmark.router)
 
 
 @app.on_event("startup")
 def on_startup() -> None:
     Base.metadata.create_all(bind=engine)
-
     db = SessionLocal()
     try:
-        vendor_count = db.query(models.Vendor).count()
-        if vendor_count == 0:
-            seed(db, force=True)
-        elif not ml_model.load():
-            # DB already populated (e.g. across restarts) but the trained
-            # model file is missing -- retrain from the existing documents.
-            vendors = {v.name: v.historical_avg_amount for v in db.query(models.Vendor).all()}
-            docs = db.query(models.Document).all()
-            if docs:
-                ml_model.train(build_feature_rows(docs, vendors))
+        if db.query(models.Document).count() == 0:
+            seed(db)
     finally:
         db.close()
 
 
 @app.get("/health")
 def health():
-    from app.config import settings
-
-    return {"status": "ok", "llm_enabled": settings.llm_enabled}
+    return {"status": "ok", "llm_enabled": settings.llm_enabled, "model": settings.llm_model}

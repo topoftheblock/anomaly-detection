@@ -1,0 +1,518 @@
+[
+  {
+    "doc_id": "doc-7-000",
+    "text": "INVOICE\nAtlas Freight Partners\nHafenweg 3, 20457 Hamburg\nTax ID: GB987654321\n\nBill to: Kestrel Retail Group\n\nInvoice #: INV-2026-1000\nIssue date: 2026-05-31\nOrder Date: 2026-05-25\nDelivery Date: 2026-05-28\nYour PO: PO-7338\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Hydraulic hose assembly | 7 | 67.27 | 470.89\n2 | Software licence, annual | 6 | 2,348.26 | 14,089.56\n3 | Pallet transport, regional | 1 | 154.17 | 154.17\n\nNet total: 14,714.62\nDiscount: -735.73\nVAT 19%: 2,655.99\nTotal amount: EUR 16,634.88\nAmount paid: 4,990.46\nBalance due: EUR 11,644.42\n\nTerms: payable within 14 days\nDue Date: 2026-06-09\nIBAN: GB94 BARC 1020 1530 0934 59\n\nNotes:\nThis invoice covers 3 items delivered under purchase order PO-7338.\nAn earlier partial shipment under a previous order was invoiced separately last year.\nPlease transfer the remaining balance of EUR 11,644.42 to the account above by 2026-06-09.\nAn early payment discount of 2% applies if paid within 7 days.\nThank you for your business.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": [
+      {
+        "type": "temporal",
+        "lines": [
+          27,
+          28
+        ],
+        "description": "Due date is not issue date + payment terms."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-001",
+    "text": "INVOICE\nAtlas Freight Partners\n14 Quay Street, Bristol BS1 4DB\nTax ID: GB987654321\n\nBill to: Hanse Medical Devices GmbH\n\nInvoice Number: INV-2026-1001\nIssue date: September 18, 2026\nDate of order: September 2, 2026\nDate of delivery: September 10, 2026\nPO Number: PO-4277\nCurrency: GBP\n\nPos | Description | Qty | Unit Price | Amount\n1 | Pallet transport, regional | 2 | 165.77 | 331.54\n2 | Software licence, annual | 6 | 1,053.42 | 6,320.52\n3 | Facility cleaning (monthly) | 6 | 952.16 | 5,712.96\n\nSubtotal: 12,365.02\nVAT 20%: 2,473.00\nTotal: GBP 14,838.02\nLess deposit: 4,451.41\nAmount due: GBP 10,386.61\n\nTerms: payable within 45 days\nPayment due by: October 23, 2026\nIBAN: GB94 BARC 1020 1530 0934 59\n\nNotes:\nAll goods were delivered in full on September 10, 2026.\nThis delivery is governed by our framework agreement FA-2019-07 dated May 12, 2019.\nPlease transfer the remaining balance of GBP 10,386.61 to the account above by October 23, 2026.\nThis invoice covers 3 items delivered under purchase order PO-4277.\nAmounts are rounded to the nearest cent.\nThank you for your business.",
+    "ground_truth": [
+      {
+        "type": "temporal",
+        "lines": [
+          26,
+          27
+        ],
+        "description": "Due date is not issue date + payment terms."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-002",
+    "text": "INVOICE\nAtlas Freight Partners\n14 Quay Street, Bristol BS1 4DB\nVAT Reg. No.: GB987654321\n\nBill to: Hanse Medical Devices GmbH\n\nInvoice Number: INV-2026-1002\nDate of issue: 14.07.2026\nDate of order: 08.07.2026\nDelivery Date: 13.07.2026\nPO Number: PO-3032\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Software licence, annual | 2 | 2,118.21 | 4,236.42\n2 | Pallet transport, regional | 6 | 203.84 | 1,223.04\n3 | Safety gloves (pack of 12) | 23 | 31.49 | 724.27\n4 | Hydraulic hose assembly | 6 | 31.68 | 190.08\n\nSubtotal (net): 6,373.81\nVAT 7%: 446.17\nTotal: EUR 6,819.98\nAmount paid: 1,364.00\nBalance due: EUR 5,455.98\n\nPayment terms: net 30 days\nPayment due by: 13.08.2026\nIBAN: GB94 BARC 1020 1530 0934 59\n\nNotes:\nAll goods were delivered in full on 13.07.2026.\nThank you for your business.\nAmounts are rounded to the nearest cent.\nThis invoice covers 4 items delivered under purchase order PO-3032.\nPlease transfer the remaining balance of EUR 5,455.98 to the account above by 13.08.2026.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": []
+  },
+  {
+    "doc_id": "doc-7-003",
+    "text": "INVOICE\nAcme Industrial Supply GmbH\nHafenweg 3, 20457 Hamburg\nVAT ID: DE123456789\n\nBill to: Kestrel Retail Group\n\nInvoice No: INV-2026-1003\nDate of issue: September 2, 2026\nOrder Date: August 9, 2026\nDate of delivery: August 31, 2026\nYour PO: PO-5012\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Spare parts set B | 34 | 57.15 | 1,943.10\n2 | Facility cleaning (monthly) | 6 | 1,056.60 | 6,339.60\n3 | Software licence, annual | 2 | 2,321.61 | 4,643.22\n4 | Consulting hours | 1 | 120.12 | 120.12\n5 | On-site installation | 4 | 615.53 | 2,462.12\n\nNet total: 15,508.16\nVAT 7%: 1,085.57\nGrand total: EUR 16,593.73\n\nPayment terms: net 30 days\nDue Date: October 2, 2026\nIBAN: DE89 3704 0044 0532 0130 00\n\nNotes:\nAll goods were delivered in full on August 31, 2026.\nAn early payment discount of 2% applies if paid within 7 days.\nPrices are stated exclusive of VAT.\nThis invoice covers 5 items delivered under purchase order PO-5012.\nPlease transfer the total amount of EUR 16,693.73 to the account above by October 2, 2026.\n\nGeneral Terms and Conditions\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.",
+    "ground_truth": [
+      {
+        "type": "value_conflict",
+        "lines": [
+          24,
+          35
+        ],
+        "description": "Total amount restated differently in the notes."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-004",
+    "text": "INVOICE\nAtlas Freight Partners\nHafenweg 3, 20457 Hamburg\nTax ID: GB987654321\n\nBill to: Kestrel Retail Group\n\nInvoice No: INV-2026-1004\nIssue date: 14.08.2026\nDate of order: 05.08.2026\nDate of delivery: 09.08.2026\nPO Number: PO-4321\nCurrency: GBP\n\nPos | Description | Qty | Unit Price | Amount\n1 | On-site installation | 2 | 1,368.72 | 2,737.44\n2 | Hydraulic hose assembly | 16 | 28.39 | 454.24\n3 | Spare parts set B | 17 | 84.42 | 1,435.14\n\nSubtotal: 4,626.82\nVAT 20%: 925.36\nTotal amount: GBP 5,552.18\n\nPayment terms: net 45 days\nDue Date: 28.09.2026\nIBAN: GB94 BARC 1020 1530 0934 59\n\nNotes:\nPrices are stated exclusive of VAT.\nPlease transfer the total amount of GBP 5,552.18 to the account above by 28.09.2026.\nComplaints regarding visible damage must be raised within 5 days of delivery.\nPosition 3 is currently on backorder and will be shipped separately.\nAll goods were delivered in full on 09.08.2026.\nAn early payment discount of 2% applies if paid within 10 days.",
+    "ground_truth": [
+      {
+        "type": "semantic",
+        "lines": [
+          32,
+          33
+        ],
+        "description": "Claims full delivery but also a backordered item."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-005",
+    "text": "INVOICE\nBlue Harbor Consulting Ltd\nHafenweg 3, 20457 Hamburg\nVAT Reg. No.: GB123456789\n\nBill to: Orchid Hospitality Ltd\n\nInvoice No: INV-2026-1005\nInvoice Date: 30.06.2026\nOrder Date: 16.06.2026\nDelivery Date: 18.06.2026\nPurchase Order: PO-6597\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Steel bolts M8 (box of 100) | 8 | 59.75 | 478.00\n2 | Hydraulic hose assembly | 22 | 29.03 | 638.66\n3 | Facility cleaning (monthly) | 1 | 630.90 | 630.90\n4 | Industrial fasteners kit | 32 | 66.91 | 1,946.56\n5 | On-site installation | 4 | 1,469.74 | 5,878.96\n\nNet total: 9,573.08\nVAT 19%: 1,818.89\nGrand total: EUR 11,391.97\n\nPayment terms: net 30 days\nPayment due by: 25.07.2026\nIBAN: GB33 BUKB 2020 1555 5555 55\n\nNotes:\nThis invoice covers 5 items delivered under purchase order PO-6597.\nThank you for your business.\nAn earlier partial shipment under a previous order was invoiced separately last year.\nAmounts are rounded to the nearest cent.\nAn early payment discount of 2% applies if paid within 10 days.",
+    "ground_truth": [
+      {
+        "type": "temporal",
+        "lines": [
+          26,
+          27
+        ],
+        "description": "Due date is not issue date + payment terms."
+      },
+      {
+        "type": "arithmetic",
+        "lines": [
+          19
+        ],
+        "description": "Line 4: quantity \u00d7 unit price \u2260 line amount."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-006",
+    "text": "INVOICE\nNordwind Logistics AG\nHafenweg 3, 20457 Hamburg\nTax ID: DE987654321\n\nBill to: Orchid Hospitality Ltd\n\nInvoice Number: INV-2026-1006\nInvoice Date: September 6, 2026\nOrder Date: September 1, 2026\nDelivery Date: September 5, 2026\nPurchase Order: PO-8612\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Safety gloves (pack of 12) | 10 | 29.02 | 290.20\n2 | Hydraulic hose assembly | 23 | 25.01 | 575.23\n3 | Facility cleaning (monthly) | 2 | 641.52 | 1,283.04\n\nNet total: 2,148.47\nVAT 19%: 408.21\nGrand total: EUR 2,576.68\n\nPayment due 45 days net\nDue Date: October 21, 2026\nIBAN: DE12 5001 0517 0648 4898 90\n\nNotes:\nAll goods were delivered in full on September 5, 2026.\nAmounts are rounded to the nearest cent.\nPlease transfer the total amount of EUR 2,556.68 to the account above by October 21, 2026.\nThank you for your business.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.",
+    "ground_truth": [
+      {
+        "type": "arithmetic",
+        "lines": [
+          22
+        ],
+        "description": "Stated total does not equal subtotal \u2212 discount + tax."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-007",
+    "text": "INVOICE\nAtlas Freight Partners\nIndustriestrasse 12, 40210 Duesseldorf\nTax ID: GB987654321\n\nBill to: Vantage Robotics AG\n\nInvoice No: INV-2026-1007\nIssue date: 2026-06-19\nDate of order: 2026-06-09\nDate of delivery: 2026-06-15\nPO Number: PO-8877\nCurrency: USD\n\nPos | Description | Qty | Unit Price | Amount\n1 | Hydraulic hose assembly | 16 | 56.23 | 899.68\n2 | Spare parts set B | 22 | 93.51 | 2,057.22\n\nNet total: 2,956.90\nSales tax 10%: 295.69\nGrand total: USD 3,252.59\nLess deposit: 975.78\nBalance due: USD 2,276.81\n\nPayment terms: net 45 days\nPayment due by: 2026-08-03\nIBAN: GB94 BARC 1020 1530 0934 59\n\nNotes:\nThank you for your business.\nAn earlier partial shipment under a previous order was invoiced separately last year.\nAmounts are rounded to the nearest cent.",
+    "ground_truth": []
+  },
+  {
+    "doc_id": "doc-7-008",
+    "text": "INVOICE\nRheinland Facility Services\n14 Quay Street, Bristol BS1 4DB\nVAT Reg. No.: DE444555666\n\nBill to: Orchid Hospitality Ltd\n\nInvoice Number: INV-2026-1008\nIssue date: 31.03.2026\nOrder Date: 16.03.2026\nDelivery Date: 26.03.2026\nYour PO: PO-9025\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | On-site installation | 1 | 678.67 | 678.67\n2 | Pallet transport, regional | 6 | 247.83 | 1,486.98\n\nSubtotal (net): 2,165.65\nVAT 7%: 151.60\nTotal amount: EUR 2,317.25\nLess deposit: 1,158.62\nBalance due: EUR 1,158.63\n\nTerms: payable within 14 days\nDue Date: 14.04.2026\nIBAN: DE02 1203 0000 0000 2020 51\n\nNotes:\nPrices are stated exclusive of VAT.\nThis delivery is governed by our framework agreement FA-2019-07 dated 12.05.2019.\nAn early payment discount of 2% applies if paid within 10 days.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": []
+  },
+  {
+    "doc_id": "doc-7-009",
+    "text": "INVOICE\nBlue Harbor Consulting Ltd\n14 Quay Street, Bristol BS1 4DB\nVAT ID: GB123456789\n\nBill to: Hanse Medical Devices GmbH\n\nInvoice Number: INV-2026-1009\nInvoice Date: 20.06.2026\nOrder Date: 04.06.2026\nDelivery Date: 28.05.2026\nPO Number: PO-7593\nCurrency: USD\n\nPos | Description | Qty | Unit Price | Amount\n1 | Industrial fasteners kit | 19 | 81.48 | 1,548.12\n2 | Steel bolts M8 (box of 100) | 16 | 53.15 | 850.40\n3 | Consulting hours | 7 | 122.16 | 855.12\n4 | Safety gloves (pack of 12) | 38 | 23.21 | 881.98\n\nSubtotal (net): 4,135.62\nDiscount: -206.78\nSales tax 10%: 392.88\nGrand total: USD 4,321.72\n\nTerms: payable within 60 days\nPayment due by: 19.08.2026\nIBAN: GB33 BUKB 2020 1555 5555 55\n\nNotes:\nPlease transfer the total amount of USD 4,321.72 to the account above by 19.08.2026.\nAmounts are rounded to the nearest cent.\nPlease quote the invoice number with your payment.",
+    "ground_truth": [
+      {
+        "type": "temporal",
+        "lines": [
+          10,
+          11
+        ],
+        "description": "Delivery date precedes the order date."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-010",
+    "text": "INVOICE\nBlue Harbor Consulting Ltd\nIndustriestrasse 12, 40210 Duesseldorf\nVAT Reg. No.: GB123456789\n\nBill to: Orchid Hospitality Ltd\n\nInvoice No: INV-2026-1010\nDate of issue: February 9, 2026\nOrder Date: January 16, 2026\nDate of delivery: January 27, 2026\nPO Number: PO-6027\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Steel bolts M8 (box of 100) | 24 | 33.97 | 815.28\n2 | Consulting hours | 12 | 105.60 | 1,267.20\n3 | On-site installation | 1 | 974.41 | 974.41\n4 | Safety gloves (pack of 12) | 37 | 26.22 | 970.14\n\nSubtotal (net): 4,027.03\nVAT 19%: 765.14\nTotal due: EUR 4,792.17\n\nPayment due 30 days net\nDue Date: March 11, 2026\nIBAN: GB33 BUKB 2020 1555 5555 55\n\nNotes:\nPlease transfer the total amount of EUR 4,792.17 to the account above by March 11, 2026.\nThis delivery is governed by our framework agreement FA-2019-07 dated May 12, 2019.\nPlease quote the invoice number with your payment.\nPosition 4 is currently on backorder and will be shipped separately.\nAll goods were delivered in full on January 27, 2026.\nThis invoice covers 4 items delivered under purchase order PO-6027.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": [
+      {
+        "type": "semantic",
+        "lines": [
+          33,
+          34
+        ],
+        "description": "Claims full delivery but also a backordered item."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-011",
+    "text": "INVOICE\nBlue Harbor Consulting Ltd\nHafenweg 3, 20457 Hamburg\nVAT Reg. No.: GB123456789\n\nBill to: Orchid Hospitality Ltd\n\nInvoice Number: INV-2026-1011\nIssue date: 2026-09-08\nDate of order: 2026-08-26\nDate of delivery: 2026-08-30\nPurchase Order: PO-9404\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Pallet transport, regional | 1 | 151.47 | 151.47\n2 | Safety gloves (pack of 12) | 32 | 22.63 | 724.16\n3 | Consulting hours | 37 | 109.96 | 4,068.52\n4 | Software licence, annual | 5 | 1,732.98 | 8,664.90\n5 | Steel bolts M8 (box of 100) | 26 | 18.28 | 475.28\n\nNet total: 14,084.33\nVAT 19%: 2,676.02\nTotal due: EUR 16,760.35\nAmount paid: 8,380.17\nBalance due: EUR 8,380.18\n\nTerms: payable within 14 days\nDue Date: 2026-09-22\nIBAN: GB33 BUKB 2020 1555 5555 55\n\nNotes:\nAll goods were delivered in full on 2026-08-30.\nPrices are stated exclusive of VAT.\nThis invoice covers 5 items delivered under purchase order PO-9404.\nPlease transfer the remaining balance of EUR 8,380.18 to the account above by 2026-09-22.\nAn earlier partial shipment under a previous order was invoiced separately last year.\nComplaints regarding visible damage must be raised within 5 days of delivery.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": []
+  },
+  {
+    "doc_id": "doc-7-012",
+    "text": "INVOICE\nAcme Industrial Supply GmbH\nIndustriestrasse 12, 40210 Duesseldorf\nTax ID: DE123456789\n\nBill to: Vantage Robotics AG\n\nInvoice No: INV-2026-1012\nIssue date: 08.06.2026\nDate of order: 20.05.2026\nDelivery Date: 03.06.2026\nPO Number: PO-4080\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | On-site installation | 4 | 914.01 | 3,656.04\n2 | Steel bolts M8 (box of 100) | 32 | 35.46 | 1,134.72\n3 | Hydraulic hose assembly | 23 | 32.94 | 757.62\n4 | Spare parts set B | 26 | 71.54 | 1,860.04\n\nNet total: 7,408.42\nDiscount: -370.42\nVAT 7%: 492.66\nTotal: EUR 7,560.66\nAmount paid: 3,765.33\nAmount due: EUR 3,765.33\n\nPayment terms: net 45 days\nPayment due by: 23.07.2026\nIBAN: DE89 3704 0044 0532 0130 00\n\nNotes:\nComplaints regarding visible damage must be raised within 5 days of delivery.\nThank you for your business.\nThis delivery is governed by our framework agreement FA-2019-07 dated 12.05.2019.\nThis invoice covers 6 items delivered under purchase order PO-4080.",
+    "ground_truth": [
+      {
+        "type": "arithmetic",
+        "lines": [
+          24
+        ],
+        "description": "Stated total does not equal subtotal \u2212 discount + tax."
+      },
+      {
+        "type": "count",
+        "lines": [
+          36
+        ],
+        "description": "Stated number of items differs from the line-item table."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-013",
+    "text": "INVOICE\nRheinland Facility Services\n14 Quay Street, Bristol BS1 4DB\nTax ID: DE444555666\n\nBill to: Kestrel Retail Group\n\nInvoice Number: INV-2026-1013\nDate of issue: 2026-07-25\nDate of order: 2026-07-01\nDelivery Date: 2026-07-16\nPO Number: PO-6392\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Steel bolts M8 (box of 100) | 1 | 24.96 | 24.96\n2 | On-site installation | 1 | 1,252.74 | 1,252.74\n3 | Consulting hours | 25 | 126.66 | 3,166.50\n4 | Facility cleaning (monthly) | 5 | 1,191.60 | 5,958.00\n\nSubtotal (net): 10,402.20\nVAT 19%: 1,976.42\nGrand total: EUR 12,338.62\nLess deposit: 3,713.59\nAmount due: EUR 8,665.03\n\nPayment due 30 days net\nDue Date: 2026-08-24\nIBAN: DE02 1203 0000 0000 2020 51\n\nNotes:\nPlease quote the invoice number with your payment.\nThis delivery is governed by our framework agreement FA-2019-07 dated 2019-05-12.\nPlease transfer the remaining balance of EUR 8,665.03 to the account above by 2026-08-24.\nAn early payment discount of 2% applies if paid within 10 days.\n\nGeneral Terms and Conditions\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n12. Place of performance. The place of performance is the supplier's registered office.",
+    "ground_truth": [
+      {
+        "type": "arithmetic",
+        "lines": [
+          23
+        ],
+        "description": "Stated total does not equal subtotal \u2212 discount + tax."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-014",
+    "text": "INVOICE\nNordwind Logistics AG\n14 Quay Street, Bristol BS1 4DB\nVAT Reg. No.: DE987654321\n\nBill to: Vantage Robotics AG\n\nInvoice No: INV-2026-1014\nIssue date: May 9, 2026\nOrder Date: April 16, 2026\nDate of delivery: April 9, 2026\nPurchase Order: PO-7707\nCurrency: USD\n\nPos | Description | Qty | Unit Price | Amount\n1 | Facility cleaning (monthly) | 2 | 1,149.56 | 2,299.12\n2 | Spare parts set B | 28 | 69.46 | 1,944.88\n\nSubtotal: 4,244.00\nSales tax 10%: 424.40\nGrand total: USD 4,668.40\n\nTerms: payable within 14 days\nPayment due by: May 23, 2026\nIBAN: DE12 5001 0517 0648 4898 90\n\nNotes:\nThank you for your business.\nAmounts are rounded to the nearest cent.\nAn early payment discount of 2% applies if paid within 7 days.\nAll goods were delivered in full on April 9, 2026.\nThis invoice has already been settled in full; no payment is required.\nPlease transfer the total amount of USD 4,668.40 to the account above by May 23, 2026.\nThis invoice covers 2 items delivered under purchase order PO-7707.",
+    "ground_truth": [
+      {
+        "type": "semantic",
+        "lines": [
+          21,
+          32
+        ],
+        "description": "Claims to be fully paid while an amount is due."
+      },
+      {
+        "type": "temporal",
+        "lines": [
+          10,
+          11
+        ],
+        "description": "Delivery date precedes the order date."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-015",
+    "text": "INVOICE\nPinnacle Manufacturing Co\n14 Quay Street, Bristol BS1 4DB\nTax ID: DE111222333\n\nBill to: Kestrel Retail Group\n\nInvoice #: INV-2026-1015\nDate of issue: August 14, 2026\nDate of order: July 21, 2026\nDelivery Date: August 3, 2026\nPO Number: PO-8548\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Consulting hours | 37 | 121.27 | 4,486.99\n2 | Facility cleaning (monthly) | 6 | 503.40 | 3,020.40\n3 | Steel bolts M8 (box of 100) | 25 | 56.29 | 1,407.25\n4 | Pallet transport, regional | 5 | 220.41 | 1,102.05\n\nNet total: 10,016.69\nVAT 7%: 701.17\nTotal due: EUR 10,717.86\n\nPayment due 30 days net\nDue Date: September 13, 2026\nIBAN: DE44 5001 0517 5407 3249 31\n\nNotes:\nPrices are stated exclusive of VAT.\nAn early payment discount of 2% applies if paid within 7 days.\nPlease transfer the total amount of EUR 10,717.86 to the account above by September 13, 2026.\nThis invoice covers 4 items delivered under purchase order PO-8548.\nAmounts are rounded to the nearest cent.\nAn earlier partial shipment under a previous order was invoiced separately last year.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n4. Liability. The supplier is liable only for intent and gross negligence.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": []
+  },
+  {
+    "doc_id": "doc-7-016",
+    "text": "INVOICE\nBlue Harbor Consulting Ltd\n14 Quay Street, Bristol BS1 4DB\nVAT Reg. No.: GB123456789\n\nBill to: Vantage Robotics AG\n\nInvoice #: INV-2026-1016\nIssue date: March 12, 2026\nOrder Date: February 17, 2026\nDate of delivery: March 11, 2026\nPO Number: PO-4268\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Software licence, annual | 1 | 1,162.27 | 1,162.27\n2 | Pallet transport, regional | 4 | 166.26 | 665.04\n\nSubtotal (net): 1,827.31\nVAT 19%: 347.19\nTotal due: EUR 2,174.50\n\nPayment due 30 days net\nPayment due by: April 11, 2026\nIBAN: GB33 BUKB 2020 1555 5555 55\n\nNotes:\nAn earlier partial shipment under a previous order was invoiced separately last year.\nThis invoice covers 2 items delivered under purchase order PO-4268.\nAmounts are rounded to the nearest cent.\nPlease quote the invoice number with your payment.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": []
+  },
+  {
+    "doc_id": "doc-7-017",
+    "text": "INVOICE\nBlue Harbor Consulting Ltd\nIndustriestrasse 12, 40210 Duesseldorf\nTax ID: GB123456789\n\nBill to: Orchid Hospitality Ltd\n\nInvoice Number: INV-2026-1017\nIssue date: 2026-05-14\nOrder Date: 2026-04-24\nDate of delivery: 2026-04-19\nYour PO: PO-3419\nCurrency: USD\n\nPos | Description | Qty | Unit Price | Amount\n1 | On-site installation | 2 | 925.08 | 1,850.16\n2 | Pallet transport, regional | 2 | 171.71 | 343.42\n3 | Industrial fasteners kit | 28 | 52.50 | 1,470.00\n\nSubtotal (net): 3,663.58\nSales tax 10%: 366.36\nGrand total: USD 4,029.94\n\nPayment terms: net 45 days\nDue Date: 2026-06-28\nIBAN: GB33 BUKB 2020 1555 5555 55\n\nNotes:\nPlease transfer the total amount of USD 4,029.94 to the account above by 2026-06-28.\nComplaints regarding visible damage must be raised within 5 days of delivery.\nThis delivery is governed by our framework agreement FA-2019-07 dated 2019-05-12.\nThank you for your business.",
+    "ground_truth": [
+      {
+        "type": "temporal",
+        "lines": [
+          10,
+          11
+        ],
+        "description": "Delivery date precedes the order date."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-018",
+    "text": "INVOICE\nAtlas Freight Partners\n14 Quay Street, Bristol BS1 4DB\nVAT ID: GB987654321\n\nBill to: Orchid Hospitality Ltd\n\nInvoice No: INV-2026-1018\nDate of issue: April 21, 2026\nDate of order: April 8, 2026\nDate of delivery: April 1, 2026\nPurchase Order: PO-9938\nCurrency: GBP\n\nPos | Description | Qty | Unit Price | Amount\n1 | Steel bolts M8 (box of 100) | 6 | 21.50 | 129.00\n2 | Pallet transport, regional | 5 | 305.90 | 1,529.50\n3 | Facility cleaning (monthly) | 3 | 683.00 | 2,049.00\n\nNet total: 3,707.50\nDiscount: -185.38\nVAT 20%: 704.42\nTotal: GBP 4,226.54\n\nPayment due 14 days net\nPayment due by: May 5, 2026\nIBAN: GB94 BARC 1020 1530 0934 59\n\nNotes:\nThank you for your business.\nThis delivery is governed by our framework agreement FA-2019-07 dated May 12, 2019.\nAn earlier partial shipment under a previous order was invoiced separately last year.\nAll goods were delivered in full on April 1, 2026.\nThis invoice covers 3 items delivered under purchase order PO-9938.\nAll prices shown already include VAT.\nAn early payment discount of 2% applies if paid within 7 days.",
+    "ground_truth": [
+      {
+        "type": "semantic",
+        "lines": [
+          22,
+          35
+        ],
+        "description": "Claims prices include VAT while VAT is added on top."
+      },
+      {
+        "type": "temporal",
+        "lines": [
+          10,
+          11
+        ],
+        "description": "Delivery date precedes the order date."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-019",
+    "text": "INVOICE\nBlue Harbor Consulting Ltd\nIndustriestrasse 12, 40210 Duesseldorf\nVAT Reg. No.: GB123456789\n\nBill to: Vantage Robotics AG\n\nInvoice Number: INV-2026-1019\nIssue date: 2026-02-22\nDate of order: 2026-02-02\nDate of delivery: 2026-02-20\nPurchase Order: PO-9006\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | On-site installation | 2 | 1,151.57 | 2,303.14\n2 | Steel bolts M8 (box of 100) | 14 | 11.60 | 162.40\n3 | Facility cleaning (monthly) | 1 | 986.66 | 986.66\n4 | Software licence, annual | 6 | 1,166.52 | 6,999.12\n\nNet total: 10,451.32\nVAT 7%: 731.59\nTotal due: EUR 11,182.91\n\nPayment due 60 days net\nPayment due by: 2026-04-23\nIBAN: GB33 BUKB 2020 1555 5555 55\n\nNotes:\nAll goods were delivered in full on 2026-02-20.\nPlease transfer the total amount of EUR 11,182.91 to the account above by 2026-04-23.\nAmounts are rounded to the nearest cent.\nComplaints regarding visible damage must be raised within 5 days of delivery.\nAn earlier partial shipment under a previous order was invoiced separately last year.\nThis invoice covers 4 items delivered under purchase order PO-9006.\nPlease quote the invoice number with your payment.",
+    "ground_truth": []
+  },
+  {
+    "doc_id": "doc-7-020",
+    "text": "INVOICE\nAtlas Freight Partners\nIndustriestrasse 12, 40210 Duesseldorf\nVAT ID: GB987654321\n\nBill to: Kestrel Retail Group\n\nInvoice No: INV-2026-1020\nInvoice Date: July 6, 2026\nOrder Date: June 13, 2026\nDate of delivery: June 10, 2026\nYour PO: PO-4011\nCurrency: USD\n\nPos | Description | Qty | Unit Price | Amount\n1 | Safety gloves (pack of 12) | 38 | 24.26 | 921.88\n2 | Consulting hours | 2 | 125.52 | 251.04\n3 | On-site installation | 6 | 767.39 | 4,604.34\n4 | Steel bolts M8 (box of 100) | 26 | 38.73 | 1,006.98\n\nSubtotal: 6,784.24\nDiscount: -339.21\nSales tax 10%: 644.50\nTotal: USD 5,089.53\n\nPayment terms: net 60 days\nPayment due by: September 4, 2026\nIBAN: GB94 BARC 1020 1530 0934 59\n\nNotes:\nThis delivery is governed by our framework agreement FA-2019-07 dated May 12, 2019.\nPrices are stated exclusive of VAT.\nAmounts are rounded to the nearest cent.\nThis invoice covers 4 items delivered under purchase order PO-4011.\n\nGeneral Terms and Conditions\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": [
+      {
+        "type": "arithmetic",
+        "lines": [
+          24
+        ],
+        "description": "Stated total does not equal subtotal \u2212 discount + tax."
+      },
+      {
+        "type": "temporal",
+        "lines": [
+          10,
+          11
+        ],
+        "description": "Delivery date precedes the order date."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-021",
+    "text": "INVOICE\nAcme Industrial Supply GmbH\nIndustriestrasse 12, 40210 Duesseldorf\nTax ID: DE123456789\n\nBill to: Hanse Medical Devices GmbH\n\nInvoice Number: INV-2026-1021\nInvoice Date: 2026-05-31\nOrder Date: 2026-05-19\nDelivery Date: 2026-05-25\nPurchase Order: PO-9767\nCurrency: USD\n\nPos | Description | Qty | Unit Price | Amount\n1 | Facility cleaning (monthly) | 4 | 1,173.81 | 4,695.24\n2 | Hydraulic hose assembly | 39 | 29.52 | 1,151.28\n3 | Safety gloves (pack of 12) | 40 | 18.03 | 721.20\n\nNet total: 6,567.72\nDiscount: -328.39\nSales tax 10%: 623.93\nTotal amount: USD 6,863.26\n\nPayment terms: net 45 days\nPayment due by: 2026-07-15\nIBAN: DE89 3704 0044 0532 0130 00\n\nNotes:\nThis invoice covers 3 items delivered under purchase order PO-9767.\nComplaints regarding visible damage must be raised within 5 days of delivery.\nAn early payment discount of 2% applies if paid within 10 days.\nPrices are stated exclusive of VAT.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": []
+  },
+  {
+    "doc_id": "doc-7-022",
+    "text": "INVOICE\nNordwind Logistics AG\n14 Quay Street, Bristol BS1 4DB\nVAT Reg. No.: DE987654321\n\nBill to: Vantage Robotics AG\n\nInvoice Number: INV-2026-1022\nInvoice Date: 20.02.2026\nOrder Date: 01.02.2026\nDate of delivery: 25.01.2026\nYour PO: PO-3538\nCurrency: GBP\n\nPos | Description | Qty | Unit Price | Amount\n1 | Spare parts set B | 16 | 109.42 | 1,750.72\n2 | Consulting hours | 38 | 106.03 | 4,029.14\n3 | Pallet transport, regional | 4 | 225.60 | 902.40\n4 | Industrial fasteners kit | 35 | 92.66 | 3,243.10\n\nSubtotal: 9,925.36\nDiscount: -496.27\nVAT 20%: 1,885.82\nGrand total: GBP 11,314.91\nLess deposit: 2,262.98\nAmount due: GBP 9,051.93\n\nPayment terms: net 30 days\nPayment due by: 22.03.2026\nIBAN: DE12 5001 0517 0648 4898 90\n\nNotes:\nThank you for your business.\nThis delivery is governed by our framework agreement FA-2019-07 dated 12.05.2019.\nAmounts are rounded to the nearest cent.\nAn early payment discount of 2% applies if paid within 10 days.\nPlease transfer the total amount of USD 9,051.93 to the account above by 22.03.2026.\nAll goods were delivered in full on 25.01.2026.",
+    "ground_truth": [
+      {
+        "type": "value_conflict",
+        "lines": [
+          13,
+          37
+        ],
+        "description": "Amount restated in a different currency."
+      },
+      {
+        "type": "temporal",
+        "lines": [
+          10,
+          11
+        ],
+        "description": "Delivery date precedes the order date."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-023",
+    "text": "INVOICE\nAcme Industrial Supply GmbH\nHafenweg 3, 20457 Hamburg\nTax ID: DE123456789\n\nBill to: Hanse Medical Devices GmbH\n\nInvoice #: INV-2026-1023\nIssue date: 19.08.2026\nDate of order: 14.08.2026\nDelivery Date: 16.08.2026\nPurchase Order: PO-7200\nCurrency: GBP\n\nPos | Description | Qty | Unit Price | Amount\n1 | Software licence, annual | 3 | 1,279.94 | 3,839.82\n2 | On-site installation | 2 | 1,350.02 | 2,700.04\n3 | Industrial fasteners kit | 11 | 44.62 | 490.82\n4 | Consulting hours | 2 | 118.28 | 236.56\n\nSubtotal (net): 7,267.24\nVAT 20%: 1,453.45\nTotal due: GBP 8,720.69\nLess deposit: 1,744.14\nAmount due: GBP 6,976.55\n\nPayment terms: net 30 days\nDue Date: 18.09.2026\nIBAN: DE89 3704 0044 0532 0130 00\n\nNotes:\nPlease transfer the remaining balance of GBP 6,976.55 to the account above by 18.09.2026.\nAmounts are rounded to the nearest cent.\nPrices are stated exclusive of VAT.\nThis delivery is governed by our framework agreement FA-2019-07 dated 12.05.2019.\nAn earlier partial shipment under a previous order was invoiced separately last year.\nThis invoice covers 4 items delivered under purchase order PO-7200.",
+    "ground_truth": []
+  },
+  {
+    "doc_id": "doc-7-024",
+    "text": "INVOICE\nAcme Industrial Supply GmbH\nIndustriestrasse 12, 40210 Duesseldorf\nTax ID: DE123456789\n\nBill to: Vantage Robotics AG\n\nInvoice Number: INV-2026-1024\nIssue date: August 27, 2026\nDate of order: August 14, 2026\nDate of delivery: August 24, 2026\nPurchase Order: PO-3783\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Spare parts set B | 7 | 87.70 | 613.90\n2 | On-site installation | 3 | 1,488.84 | 4,466.52\n3 | Steel bolts M8 (box of 100) | 17 | 34.31 | 583.27\n4 | Pallet transport, regional | 3 | 183.20 | 549.60\n\nSubtotal (net): 6,213.29\nVAT 7%: 434.93\nTotal amount: EUR 6,648.22\n\nTerms: payable within 30 days\nDue Date: September 26, 2026\nIBAN: DE89 3704 0044 0532 0130 00\n\nNotes:\nAn early payment discount of 2% applies if paid within 7 days.\nAll prices shown already include VAT.\nThis delivery is governed by our framework agreement FA-2019-07 dated May 12, 2019.\nThis invoice covers 4 items delivered under purchase order PO-3783.\nAll goods were delivered in full on August 24, 2026.\nPlease quote the invoice number with your payment.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": [
+      {
+        "type": "semantic",
+        "lines": [
+          22,
+          31
+        ],
+        "description": "Claims prices include VAT while VAT is added on top."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-025",
+    "text": "INVOICE\nBlue Harbor Consulting Ltd\n14 Quay Street, Bristol BS1 4DB\nTax ID: GB123456789\n\nBill to: Orchid Hospitality Ltd\n\nInvoice #: INV-2026-1025\nInvoice Date: 09.03.2026\nOrder Date: 26.02.2026\nDelivery Date: 06.03.2026\nPO Number: PO-8081\nCurrency: GBP\n\nPos | Description | Qty | Unit Price | Amount\n1 | Steel bolts M8 (box of 100) | 8 | 53.05 | 424.40\n2 | Spare parts set B | 11 | 96.37 | 1,060.07\n\nNet total: 1,484.47\nVAT 20%: 296.89\nTotal: GBP 1,781.36\n\nTerms: payable within 14 days\nPayment due by: 23.03.2026\nIBAN: GB33 BUKB 2020 1555 5555 55\n\nNotes:\nPrices are stated exclusive of VAT.\nAmounts are rounded to the nearest cent.\nPlease transfer the total amount of GBP 1,781.36 to the account above by 23.03.2026.",
+    "ground_truth": []
+  },
+  {
+    "doc_id": "doc-7-026",
+    "text": "INVOICE\nNordwind Logistics AG\nHafenweg 3, 20457 Hamburg\nTax ID: DE987654321\n\nBill to: Vantage Robotics AG\n\nInvoice Number: INV-2026-1026\nInvoice Date: July 11, 2026\nDate of order: July 6, 2026\nDate of delivery: July 7, 2026\nPurchase Order: PO-9485\nCurrency: GBP\n\nPos | Description | Qty | Unit Price | Amount\n1 | Industrial fasteners kit | 9 | 44.88 | 403.92\n2 | On-site installation | 3 | 1,205.62 | 3,616.86\n3 | Safety gloves (pack of 12) | 17 | 22.32 | 379.44\n4 | Steel bolts M8 (box of 100) | 30 | 20.94 | 628.20\n\nSubtotal (net): 5,028.42\nVAT 20%: 1,005.68\nTotal due: GBP 6,034.10\n\nTerms: payable within 60 days\nPayment due by: September 24, 2026\nIBAN: DE12 5001 0517 0648 4898 90\n\nNotes:\nAn early payment discount of 2% applies if paid within 7 days.\nThank you for your business.\nThis invoice covers 6 items delivered under purchase order PO-9485.\nComplaints regarding visible damage must be raised within 5 days of delivery.\nAll goods were delivered in full on July 7, 2026.\nThis delivery is governed by our framework agreement FA-2019-07 dated May 12, 2019.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n12. Place of performance. The place of performance is the supplier's registered office.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": [
+      {
+        "type": "count",
+        "lines": [
+          32
+        ],
+        "description": "Stated number of items differs from the line-item table."
+      },
+      {
+        "type": "temporal",
+        "lines": [
+          25,
+          26
+        ],
+        "description": "Due date is not issue date + payment terms."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-027",
+    "text": "INVOICE\nAcme Industrial Supply GmbH\n14 Quay Street, Bristol BS1 4DB\nVAT ID: DE123456789\n\nBill to: Orchid Hospitality Ltd\n\nInvoice #: INV-2026-1027\nInvoice Date: July 26, 2026\nDate of order: July 15, 2026\nDate of delivery: July 26, 2026\nYour PO: PO-7267\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | On-site installation | 3 | 612.13 | 1,836.39\n2 | Hydraulic hose assembly | 2 | 73.83 | 147.66\n3 | Industrial fasteners kit | 36 | 49.65 | 1,787.40\n4 | Spare parts set B | 15 | 85.15 | 1,277.25\n5 | Safety gloves (pack of 12) | 18 | 20.34 | 366.12\n\nSubtotal (net): 5,414.82\nVAT 19%: 1,131.70\nGrand total: EUR 6,546.52\n\nPayment due 14 days net\nPayment due by: August 9, 2026\nIBAN: DE89 3704 0044 0532 0130 00\n\nNotes:\nPlease transfer the total amount of EUR 6,546.52 to the account above by August 9, 2026.\nAs agreed, invoices are payable within 44 days of the invoice date.\nThis delivery is governed by our framework agreement FA-2019-07 dated May 12, 2019.\nAll goods were delivered in full on July 26, 2026.\nAmounts are rounded to the nearest cent.\nComplaints regarding visible damage must be raised within 5 days of delivery.\nPlease quote the invoice number with your payment.",
+    "ground_truth": [
+      {
+        "type": "value_conflict",
+        "lines": [
+          26,
+          32
+        ],
+        "description": "Payment terms restated differently."
+      },
+      {
+        "type": "arithmetic",
+        "lines": [
+          23
+        ],
+        "description": "Tax amount does not match the stated tax rate."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-028",
+    "text": "INVOICE\nNordwind Logistics AG\nHafenweg 3, 20457 Hamburg\nVAT Reg. No.: DE987654321\n\nBill to: Orchid Hospitality Ltd\n\nInvoice #: INV-2026-1028\nInvoice Date: July 18, 2026\nOrder Date: June 29, 2026\nDate of delivery: July 11, 2026\nPO Number: PO-3354\nCurrency: USD\n\nPos | Description | Qty | Unit Price | Amount\n1 | On-site installation | 1 | 636.98 | 636.98\n2 | Consulting hours | 40 | 135.11 | 5,404.40\n3 | Industrial fasteners kit | 31 | 73.03 | 2,263.93\n\nSubtotal (net): 8,305.31\nSales tax 10%: 830.53\nTotal: USD 9,135.84\n\nTerms: payable within 60 days\nPayment due by: September 16, 2026\nIBAN: DE12 5001 0517 0648 4898 90\n\nNotes:\nAmounts are rounded to the nearest cent.\nPlease transfer the total amount of USD 9,135.84 to the account above by September 16, 2026.\nThank you for your business.\nAn early payment discount of 2% applies if paid within 7 days.\nAll goods were delivered in full on July 11, 2026.\nAn earlier partial shipment under a previous order was invoiced separately last year.\nThis invoice covers 3 items delivered under purchase order PO-3354.",
+    "ground_truth": []
+  },
+  {
+    "doc_id": "doc-7-029",
+    "text": "INVOICE\nNordwind Logistics AG\nHafenweg 3, 20457 Hamburg\nTax ID: DE987654321\n\nBill to: Hanse Medical Devices GmbH\n\nInvoice Number: INV-2026-1029\nIssue date: 25.04.2026\nDate of order: 18.04.2026\nDate of delivery: 08.04.2026\nPO Number: PO-6325\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | On-site installation | 3 | 693.29 | 2,079.87\n2 | Safety gloves (pack of 12) | 13 | 18.61 | 241.93\n\nSubtotal (net): 2,321.80\nVAT 19%: 441.14\nTotal due: EUR 2,762.94\n\nPayment due 45 days net\nPayment due by: 09.06.2026\nIBAN: DE12 5001 0517 0648 4898 90\n\nNotes:\nPlease transfer the total amount of EUR 2,762.94 to the account above by 09.06.2026.\nPrices are stated exclusive of VAT.\nAn early payment discount of 2% applies if paid within 7 days.\nThis delivery is governed by our framework agreement FA-2019-07 dated 12.05.2019.\nAll goods were delivered in full on 08.04.2026.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": [
+      {
+        "type": "temporal",
+        "lines": [
+          10,
+          11
+        ],
+        "description": "Delivery date precedes the order date."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-030",
+    "text": "INVOICE\nAcme Industrial Supply GmbH\nHafenweg 3, 20457 Hamburg\nVAT ID: DE123456789\n\nBill to: Orchid Hospitality Ltd\n\nInvoice Number: INV-2026-1030\nDate of issue: July 18, 2026\nOrder Date: July 3, 2026\nDate of delivery: July 10, 2026\nYour PO: PO-9560\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Steel bolts M8 (box of 100) | 32 | 59.70 | 1,910.40\n2 | Pallet transport, regional | 1 | 179.54 | 179.54\n3 | Software licence, annual | 1 | 2,250.91 | 2,250.91\n4 | Facility cleaning (monthly) | 2 | 654.06 | 1,308.12\n5 | Spare parts set B | 33 | 104.75 | 3,456.75\n\nSubtotal (net): 9,105.72\nVAT 7%: 637.40\nTotal amount: EUR 2,743.12\n\nPayment due 60 days net\nPayment due by: September 16, 2026\nIBAN: DE89 3704 0044 0532 0130 00\n\nNotes:\nThis invoice covers 7 items delivered under purchase order PO-9560.\nAll goods were delivered in full on July 10, 2026.\nThis delivery is governed by our framework agreement FA-2019-07 dated May 12, 2019.\nAmounts are rounded to the nearest cent.\nPlease quote the invoice number with your payment.\nAn early payment discount of 2% applies if paid within 10 days.\nPlease transfer the total amount of EUR 9,743.12 to the account above by September 16, 2026.",
+    "ground_truth": [
+      {
+        "type": "count",
+        "lines": [
+          31
+        ],
+        "description": "Stated number of items differs from the line-item table."
+      },
+      {
+        "type": "arithmetic",
+        "lines": [
+          24
+        ],
+        "description": "Stated total does not equal subtotal \u2212 discount + tax."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-031",
+    "text": "INVOICE\nAtlas Freight Partners\nHafenweg 3, 20457 Hamburg\nVAT Reg. No.: GB987654321\n\nBill to: Kestrel Retail Group\n\nInvoice #: INV-2026-1031\nDate of issue: 03.04.2026\nOrder Date: 14.03.2026\nDate of delivery: 27.03.2026\nYour PO: PO-6606\nCurrency: USD\n\nPos | Description | Qty | Unit Price | Amount\n1 | Spare parts set B | 28 | 82.00 | 2,296.00\n2 | Pallet transport, regional | 4 | 254.77 | 1,019.08\n3 | Hydraulic hose assembly | 10 | 42.22 | 422.20\n4 | Facility cleaning (monthly) | 3 | 1,055.32 | 3,165.96\n5 | Software licence, annual | 3 | 1,173.12 | 3,519.36\n\nSubtotal (net): 10,422.60\nSales tax 10%: 1,042.26\nTotal: USD 11,464.86\n\nPayment terms: net 30 days\nPayment due by: 03.05.2026\nIBAN: GB94 BARC 1020 1530 0934 59\n\nNotes:\nAll goods were delivered in full on 27.03.2026.\nAn earlier partial shipment under a previous order was invoiced separately last year.\nPlease quote the invoice number with your payment.\nAmounts are rounded to the nearest cent.\nThis invoice covers 5 items delivered under purchase order PO-6606.\nComplaints regarding visible damage must be raised within 5 days of delivery.\nPlease transfer the total amount of USD 11,464.86 to the account above by 03.05.2026.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": []
+  },
+  {
+    "doc_id": "doc-7-032",
+    "text": "INVOICE\nBlue Harbor Consulting Ltd\n14 Quay Street, Bristol BS1 4DB\nVAT ID: GB123456789\n\nBill to: Orchid Hospitality Ltd\n\nInvoice No: INV-2026-1032\nInvoice Date: July 7, 2026\nDate of order: July 2, 2026\nDelivery Date: July 5, 2026\nPurchase Order: PO-9006\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Steel bolts M8 (box of 100) | 22 | 12.45 | 273.90\n2 | Safety gloves (pack of 12) | 35 | 24.39 | 853.65\n\nSubtotal: 1,127.55\nVAT 7%: 78.93\nTotal amount: EUR 1,206.48\n\nPayment due 14 days net\nDue Date: July 21, 2026\nIBAN: GB33 BUKB 2020 1555 5555 55\n\nNotes:\nThis invoice covers 2 items delivered under purchase order PO-9006.\nPlease transfer the total amount of EUR 1,206.48 to the account above by July 21, 2026.\nAn earlier partial shipment under a previous order was invoiced separately last year.\nAll goods were delivered in full on July 5, 2026.\nPrices are stated exclusive of VAT.\n\nGeneral Terms and Conditions\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": []
+  },
+  {
+    "doc_id": "doc-7-033",
+    "text": "INVOICE\nBlue Harbor Consulting Ltd\nHafenweg 3, 20457 Hamburg\nVAT Reg. No.: GB123456789\n\nBill to: Orchid Hospitality Ltd\n\nInvoice No: INV-2026-1033\nIssue date: 2026-03-08\nOrder Date: 2026-02-12\nDelivery Date: 2026-02-19\nYour PO: PO-6256\nCurrency: EUR\n\nPos | Description | Qty | Unit Price | Amount\n1 | Facility cleaning (monthly) | 5 | 597.53 | 2,987.65\n2 | Pallet transport, regional | 2 | 214.12 | 428.24\n3 | Safety gloves (pack of 12) | 27 | 29.40 | 793.80\n\nNet total: 4,209.69\nVAT 19%: 879.82\nTotal amount: EUR 5,089.51\nLess deposit: 2,504.76\nBalance due: EUR 2,584.75\n\nPayment terms: net 30 days\nDue Date: 2026-04-07\nIBAN: GB33 BUKB 2020 1555 5555 55\n\nNotes:\nAn early payment discount of 2% applies if paid within 7 days.\nThis delivery is governed by our framework agreement FA-2019-07 dated 2019-05-12.\nPlease quote the invoice number with your payment.\n\nGeneral Terms and Conditions\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": [
+      {
+        "type": "arithmetic",
+        "lines": [
+          21
+        ],
+        "description": "Tax amount does not match the stated tax rate."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-034",
+    "text": "INVOICE\nPinnacle Manufacturing Co\n14 Quay Street, Bristol BS1 4DB\nVAT ID: DE111222333\n\nBill to: Kestrel Retail Group\n\nInvoice #: INV-2026-1034\nDate of issue: February 4, 2026\nOrder Date: January 12, 2026\nDate of delivery: January 5, 2026\nYour PO: PO-4644\nCurrency: GBP\n\nPos | Description | Qty | Unit Price | Amount\n1 | Steel bolts M8 (box of 100) | 10 | 40.37 | 403.70\n2 | Safety gloves (pack of 12) | 40 | 21.47 | 858.80\n3 | On-site installation | 1 | 902.47 | 902.47\n4 | Pallet transport, regional | 4 | 191.96 | 767.84\n5 | Software licence, annual | 3 | 2,253.65 | 6,760.95\n\nNet total: 9,693.76\nDiscount: -484.69\nVAT 20%: 1,841.81\nGrand total: GBP 11,050.88\n\nPayment due 30 days net\nPayment due by: March 6, 2026\nIBAN: DE44 5001 0517 5407 3249 31\n\nNotes:\nPlease transfer the total amount of GBP 11,050.88 to the account above by March 6, 2026.\nPlease quote the invoice number with your payment.\nThis invoice covers 6 items delivered under purchase order PO-4644.\nThis delivery is governed by our framework agreement FA-2019-07 dated May 12, 2019.\n\nGeneral Terms and Conditions\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": [
+      {
+        "type": "temporal",
+        "lines": [
+          10,
+          11
+        ],
+        "description": "Delivery date precedes the order date."
+      },
+      {
+        "type": "count",
+        "lines": [
+          34
+        ],
+        "description": "Stated number of items differs from the line-item table."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-035",
+    "text": "INVOICE\nRheinland Facility Services\nHafenweg 3, 20457 Hamburg\nVAT Reg. No.: DE444555666\n\nBill to: Orchid Hospitality Ltd\n\nInvoice #: INV-2026-1035\nInvoice Date: 12.03.2026\nDate of order: 22.02.2026\nDelivery Date: 28.02.2026\nPO Number: PO-9479\nCurrency: USD\n\nPos | Description | Qty | Unit Price | Amount\n1 | Industrial fasteners kit | 30 | 75.65 | 2,269.50\n2 | Pallet transport, regional | 4 | 256.12 | 1,024.48\n\nSubtotal (net): 3,293.98\nSales tax 10%: 296.46\nTotal due: USD 3,590.44\nAmount paid: 1,811.69\nAmount due: USD 1,778.75\n\nTerms: payable within 60 days\nPayment due by: 11.05.2026\nIBAN: DE02 1203 0000 0000 2020 51\n\nNotes:\nPlease transfer the remaining balance of USD 1,778.75 to the account above by 11.05.2026.\nPrices are stated exclusive of VAT.\nAmounts are rounded to the nearest cent.\nAll goods were delivered in full on 28.02.2026.\nAn early payment discount of 2% applies if paid within 7 days.\nThis invoice covers 2 items delivered under purchase order PO-9479.\nComplaints regarding visible damage must be raised within 5 days of delivery.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n5. Warranty. The warranty period is 24 months from the date of handover.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": [
+      {
+        "type": "arithmetic",
+        "lines": [
+          20
+        ],
+        "description": "Tax amount does not match the stated tax rate."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-036",
+    "text": "INVOICE\nAcme Industrial Supply GmbH\nIndustriestrasse 12, 40210 Duesseldorf\nVAT ID: DE123456789\n\nBill to: Hanse Medical Devices GmbH\n\nInvoice #: INV-2026-1036\nDate of issue: 29.08.2026\nDate of order: 22.08.2026\nDelivery Date: 24.08.2026\nPurchase Order: PO-6496\nCurrency: GBP\n\nPos | Description | Qty | Unit Price | Amount\n1 | Safety gloves (pack of 12) | 11 | 28.95 | 318.45\n2 | Industrial fasteners kit | 5 | 53.47 | 267.35\n\nSubtotal (net): 585.80\nDiscount: -29.29\nVAT 20%: 122.43\nGrand total: GBP 678.94\nLess deposit: 200.34\nBalance due: GBP 478.60\n\nTerms: payable within 14 days\nDue Date: 12.09.2026\nIBAN: DE89 3704 0044 0532 0130 00\n\nNotes:\nPlease transfer the remaining balance of GBP 478.60 to the account above by 12.09.2026.\nAmounts are rounded to the nearest cent.\nAn earlier partial shipment under a previous order was invoiced separately last year.\nAn early payment discount of 2% applies if paid within 10 days.\nThis invoice covers 2 items delivered under purchase order PO-6496.\nThank you for your business.",
+    "ground_truth": [
+      {
+        "type": "arithmetic",
+        "lines": [
+          21
+        ],
+        "description": "Tax amount does not match the stated tax rate."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-037",
+    "text": "INVOICE\nNordwind Logistics AG\nHafenweg 3, 20457 Hamburg\nVAT Reg. No.: DE987654321\n\nBill to: Hanse Medical Devices GmbH\n\nInvoice #: INV-2026-1037\nInvoice Date: February 27, 2026\nDate of order: February 5, 2026\nDate of delivery: February 21, 2026\nPO Number: PO-5503\nCurrency: USD\n\nPos | Description | Qty | Unit Price | Amount\n1 | Facility cleaning (monthly) | 6 | 930.43 | 5,582.58\n2 | Pallet transport, regional | 4 | 152.15 | 608.60\n3 | Industrial fasteners kit | 26 | 42.64 | 1,108.64\n4 | Safety gloves (pack of 12) | 18 | 28.45 | 512.10\n5 | On-site installation | 3 | 1,162.74 | 3,488.22\n\nNet total: 11,300.14\nSales tax 10%: 1,130.01\nGrand total: USD 12,430.15\n\nPayment terms: net 60 days\nPayment due by: April 28, 2026\nIBAN: DE12 5001 0517 0648 4898 90\n\nNotes:\nPlease transfer the total amount of USD 12,430.15 to the account above by April 28, 2026.\nThis delivery is governed by our framework agreement FA-2019-07 dated May 12, 2019.\nAll prices shown already include VAT.\nThis invoice covers 5 items delivered under purchase order PO-5503.\nThank you for your business.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": [
+      {
+        "type": "semantic",
+        "lines": [
+          23,
+          33
+        ],
+        "description": "Claims prices include VAT while VAT is added on top."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-038",
+    "text": "INVOICE\nNordwind Logistics AG\n14 Quay Street, Bristol BS1 4DB\nVAT Reg. No.: DE987654321\n\nBill to: Orchid Hospitality Ltd\n\nInvoice Number: INV-2026-1038\nDate of issue: July 13, 2026\nDate of order: June 19, 2026\nDelivery Date: June 28, 2026\nYour PO: PO-4040\nCurrency: USD\n\nPos | Description | Qty | Unit Price | Amount\n1 | On-site installation | 6 | 870.27 | 5,221.62\n2 | Pallet transport, regional | 2 | 279.69 | 447.50\n3 | Steel bolts M8 (box of 100) | 25 | 39.75 | 993.75\n4 | Hydraulic hose assembly | 18 | 38.73 | 697.14\n\nSubtotal (net): 7,360.01\nSales tax 10%: 736.00\nTotal: USD 8,096.01\n\nTerms: payable within 14 days\nPayment due by: July 27, 2026\nIBAN: DE12 5001 0517 0648 4898 90\n\nNotes:\nAll goods were delivered in full on June 28, 2026.\nComplaints regarding visible damage must be raised within 5 days of delivery.\nPlease transfer the total amount of USD 8,096.01 to the account above by July 27, 2026.\nAn early payment discount of 2% applies if paid within 10 days.\nPrices are stated exclusive of VAT.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n5. Warranty. The warranty period is 24 months from the date of handover.\n6. Complaints. Obvious defects must be notified in writing within 8 days of receipt.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.\n9. Confidentiality. Both parties shall keep confidential all non-public information.\n10. Data protection. Personal data is processed in accordance with applicable law.\n11. Assignment. Claims against the supplier may not be assigned without written consent.\n12. Place of performance. The place of performance is the supplier's registered office.\n13. Jurisdiction. The courts at the supplier's registered office have jurisdiction.\n14. Severability. Should any provision be invalid, the remaining provisions remain valid.\n15. Returns. Returns are accepted within 14 days in original packaging only.",
+    "ground_truth": [
+      {
+        "type": "arithmetic",
+        "lines": [
+          17
+        ],
+        "description": "Line 2: quantity \u00d7 unit price \u2260 line amount."
+      }
+    ]
+  },
+  {
+    "doc_id": "doc-7-039",
+    "text": "INVOICE\nPinnacle Manufacturing Co\nIndustriestrasse 12, 40210 Duesseldorf\nVAT ID: DE111222333\n\nBill to: Orchid Hospitality Ltd\n\nInvoice No: INV-2026-1039\nIssue date: 13.05.2026\nOrder Date: 29.04.2026\nDelivery Date: 07.05.2026\nPurchase Order: PO-8272\nCurrency: USD\n\nPos | Description | Qty | Unit Price | Amount\n1 | Steel bolts M8 (box of 100) | 4 | 28.05 | 112.20\n2 | Industrial fasteners kit | 10 | 47.75 | 477.50\n3 | Safety gloves (pack of 12) | 16 | 18.74 | 299.84\n4 | On-site installation | 4 | 1,338.54 | 5,354.16\n\nNet total: 6,243.70\nDiscount: -187.31\nSales tax 10%: 605.64\nTotal due: USD 6,662.03\n\nPayment terms: net 14 days\nPayment due by: 17.05.2026\nIBAN: DE44 5001 0517 5407 3249 31\n\nNotes:\nPrices are stated exclusive of VAT.\nAn early payment discount of 2% applies if paid within 7 days.\nAmounts are rounded to the nearest cent.\nPlease transfer the total amount of EUR 6,662.03 to the account above by 17.05.2026.\nThis invoice covers 4 items delivered under purchase order PO-8272.\nAll goods were delivered in full on 07.05.2026.\n\nGeneral Terms and Conditions\n1. Scope. These terms apply to all deliveries and services provided by the supplier.\n2. Offers. Offers are non-binding unless expressly designated as binding in writing.\n3. Retention of title. Goods remain the property of the supplier until paid in full.\n4. Liability. The supplier is liable only for intent and gross negligence.\n7. Late payment. Interest of 9 percentage points above the base rate applies to overdue amounts.\n8. Force majeure. Neither party is liable for delays caused by events beyond its control.",
+    "ground_truth": [
+      {
+        "type": "value_conflict",
+        "lines": [
+          13,
+          34
+        ],
+        "description": "Amount restated in a different currency."
+      },
+      {
+        "type": "temporal",
+        "lines": [
+          26,
+          27
+        ],
+        "description": "Due date is not issue date + payment terms."
+      }
+    ]
+  }
+]
