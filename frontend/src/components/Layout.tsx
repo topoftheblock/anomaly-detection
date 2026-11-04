@@ -16,9 +16,12 @@ export function Layout() {
     <div className="min-h-screen bg-[#0b0f14] text-slate-200">
       <header className="border-b border-slate-800 bg-slate-950/60">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-          <div>
-            <h1 className="text-lg font-semibold text-slate-50">Document Consistency Checker</h1>
-            <p className="text-xs text-slate-500">Neural extraction · Z3 reasoning · neural verification</p>
+          <div className="flex items-center gap-3">
+            <img src="/favicon.svg" alt="" className="h-9 w-9" />
+            <div>
+              <h1 className="text-lg font-semibold text-slate-50">Document Consistency Checker</h1>
+              <p className="text-xs text-slate-500">Neural extraction · Z3 reasoning · neural verification</p>
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <nav className="flex gap-1 rounded-lg border border-slate-800 bg-slate-900/60 p-1">
@@ -46,7 +49,7 @@ export function Layout() {
               title={
                 health?.llm_enabled
                   ? `Extraction and Verifier agents use ${health.model}`
-                  : "No ANTHROPIC_API_KEY set — documents are analyzed symbolic-only (pattern extraction + Z3)"
+                  : "No LLM API key set — documents are analyzed symbolic-only (pattern extraction + Z3)"
               }
             >
               {health?.llm_enabled ? `LLM: ${health.model}` : "LLM: off (symbolic only)"}

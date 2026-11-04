@@ -20,6 +20,7 @@ import json
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 
 from app.agents.orchestrator import analyze
@@ -89,7 +90,7 @@ def run(docs: list[GeneratedDoc], systems: list[str], workers: int) -> dict:
     for system in systems:
         print(f"Running {system} on {len(docs)} documents...", file=sys.stderr)
         with ThreadPoolExecutor(max_workers=workers if system in LLM_SYSTEMS else 1) as pool:
-            outputs = list(pool.map(lambda d: _safe(RUNNERS[system], d), docs))
+            outputs = list(pool.map(partial(_safe, RUNNERS[system]), docs))
 
         variants = ["neurosymbolic", "neurosymbolic+verifier"] if system == "neurosymbolic" else [system]
         errors = [o["_error"] for o in outputs if "_error" in o]
@@ -100,7 +101,7 @@ def run(docs: list[GeneratedDoc], systems: list[str], workers: int) -> dict:
 
         for variant in variants:
             scores = []
-            for doc, out, record in zip(docs, outputs, per_doc):
+            for doc, out, record in zip(docs, outputs, per_doc, strict=True):
                 preds = out.get(variant, [])  # a failed doc scores as all misses
                 s = score_doc(doc.ground_truth, preds)
                 scores.append(s)
@@ -148,7 +149,7 @@ def print_table(report: dict) -> None:
         )
     widths = [max(len(r[i]) for r in rows) for i in range(len(rows[0]))]
     for r in rows:
-        print("  ".join(c.ljust(w) for c, w in zip(r, widths)))
+        print("  ".join(c.ljust(w) for c, w in zip(r, widths, strict=True)))
     print()
     types = sorted({t for m in report["systems"].values() for t in m["recall_by_type"]})
     print("recall by type: " + "  ".join(types))

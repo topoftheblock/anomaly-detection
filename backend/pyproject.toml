@@ -1,0 +1,26 @@
+[project]
+name = "consistency-checker"
+version = "1.0.0"
+description = "Neurosymbolic inconsistency detection for invoices and business documents"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv", "data", "benchmark_results"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = [
+    "E501",  # long prompt strings and messages read better unwrapped
+    "B008",  # FastAPI's Depends()/File() defaults
+    "UP038", # deprecated rule; tuples in isinstance are fine
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

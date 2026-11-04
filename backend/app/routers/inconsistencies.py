@@ -19,7 +19,7 @@ def review(inconsistency_id: int, payload: schemas.ReviewDecision, db: Session =
 
     item.review_status = payload.decision
     item.reviewer_note = payload.note
-    item.reviewed_at = dt.datetime.now(dt.timezone.utc)
+    item.reviewed_at = dt.datetime.now(dt.UTC)
 
     doc = item.document
     db.add(

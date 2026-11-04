@@ -39,7 +39,7 @@ class Analysis:
 
     def findings(self, *, verified_only: bool | None = None) -> list[tuple[Conflict, Verdict]]:
         """Conflicts the system reports; verifier rejections are dropped if filtering is on."""
-        pairs = list(zip(self.conflicts, self.verdicts))
+        pairs = list(zip(self.conflicts, self.verdicts, strict=True))
         if settings.verifier_filter if verified_only is None else verified_only:
             pairs = [(c, v) for c, v in pairs if v.genuine is not False]
         return pairs
@@ -107,7 +107,7 @@ def run_pipeline(db: Session, text: str, filename: str | None = None, mode: str 
         )
 
     reported = 0
-    for c, v in zip(a.conflicts, a.verdicts):
+    for c, v in zip(a.conflicts, a.verdicts, strict=True):
         # With filtering on, rejected candidates are kept (for transparency) but pre-dismissed.
         rejected = v.genuine is False and settings.verifier_filter
         reported += not rejected

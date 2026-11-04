@@ -14,8 +14,8 @@ from __future__ import annotations
 
 from app.llm import numbered, structured_call
 from app.symbolic import pattern_extractor
-from app.symbolic.grounding import ground
 from app.symbolic.facts import Fact, FactBuilder, merge
+from app.symbolic.grounding import ground
 from app.symbolic.ontology import prompt_vocabulary
 
 from .base import AgentContext

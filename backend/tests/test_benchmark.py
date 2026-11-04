@@ -1,7 +1,6 @@
-from app.benchmark.generator import generate_corpus, generate_doc
-from app.benchmark.metrics import Prediction, aggregate, score_doc
-from app.benchmark.generator import GroundTruth
 from app.agents.orchestrator import analyze
+from app.benchmark.generator import GroundTruth, generate_corpus, generate_doc
+from app.benchmark.metrics import Prediction, aggregate, score_doc
 
 
 def test_generator_is_deterministic_and_labels_lines():

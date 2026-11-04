@@ -9,8 +9,8 @@ logic are encoded once here and checked exactly by Z3.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable
 
 import z3
 

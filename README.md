@@ -1,15 +1,38 @@
-# Neurosymbolic Document Consistency Checker
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Document Consistency Checker: an LLM reads the document, a solver proves what can't all be true" width="100%">
+</p>
 
-Finds **inconsistencies in business documents** (invoices, purchase orders and
+<p align="center">
+  <a href="https://github.com/topoftheblock/anomaly-detection/actions/workflows/ci.yml"><img src="https://github.com/topoftheblock/anomaly-detection/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/solver-Z3-7c3aed" alt="Z3">
+  <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="#why-not-just-ask-an-llm">Why</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#api">API</a>
+</p>
+
+---
+
+**Finds inconsistencies in business documents** (invoices, purchase orders and
 similar paperwork): totals that don't add up, dates that can't be right, a
 value stated one way in the header and another way in the notes, and claims
 that contradict each other.
 
-An LLM reads the document. A solver does the reasoning. Every finding is a
-**proof**: the exact lines that cannot all be true, the rule they break, the
-value that is most likely wrong, and what it should be.
+An LLM reads the document; the [Z3](https://github.com/Z3Prover/z3) solver does
+the reasoning. Every finding is a **proof**: the exact lines that cannot all be
+true, the rule they break, the value that is most likely wrong, and what it
+should be.
 
-```
+```text
 L22: Subtotal (net): 6,341.99
 L23: Discount: -317.10
 L24: VAT 20%: 1,204.98
@@ -25,41 +48,40 @@ given L26 amount_paid = 2,168.96 and L27 balance_due = 5,060.91. Consistent valu
 ## Why not just ask an LLM?
 
 The obvious baseline is to paste the document into an LLM and ask it to find
-the inconsistencies. We measured exactly that with the same model the pipeline
-uses (GPT-4o mini), on synthetic invoices with known, injected inconsistencies:
+the inconsistencies. We measured exactly that, using the same model as the
+pipeline (GPT-4o mini) on synthetic invoices with known, injected
+inconsistencies.
+
+<p align="center">
+  <img src="docs/assets/benchmark-overview.svg" alt="F1, false positives and false alarms on clean documents: LLM baseline vs symbolic vs neurosymbolic" width="100%">
+</p>
 
 | | Standard (40 docs) | Hard (30 long docs) |
 | :--- | :---: | :---: |
 | **LLM baseline** (whole document → "find all inconsistencies") | F1 0.40 | F1 0.38 |
 | **This system** (LLM extraction → grounding → Z3) | **F1 0.99** | **F1 0.97** |
-| False alarms on *clean* documents: baseline | 13 of 13 | 7 of 7 |
-| False alarms on *clean* documents: this system | **0 of 13** | **0 of 7** |
+| Clean documents with a false alarm: baseline | 13 of 13 | 7 of 7 |
+| Clean documents with a false alarm: this system | **0 of 13** | **0 of 7** |
 
-The baseline isn't blind: it catches many real problems. But it can't stop
+The baseline isn't blind; it catches many real problems. But it can't stop
 "finding" problems that aren't there. It flagged something on every clean
 document, and 3 out of 4 of its findings were false. On long documents it also
 misses most arithmetic errors (6 of 15), because adding up 15 line items in
-its head is exactly what an LLM is bad at. [Full results below.](#results)
+its head is exactly what an LLM is bad at.
 
 ## How it works
 
-```
-             ┌──────────────┐  typed facts   ┌─────────────┐  verified   ┌──────────────┐  proofs   ┌──────────────┐
-  document ─▶│  Extraction  │──────────────▶ │  Grounding  │───────────▶ │   Reasoner   │─────────▶ │   Verifier   │─▶ findings
-  (numbered  │  LLM + regex │  value + line  │   (exact)   │   facts     │     (Z3)     │           │    (LLM)     │
-   lines)    └──────────────┘                └─────────────┘             └──────────────┘           └──────────────┘
-              reads, never                    value must be               axioms, minimal            explains each
-              computes                        on the cited line           conflicts, diagnosis       finding in plain
-                                                                          and repair value           language
-```
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="Pipeline: extraction, grounding, Z3 reasoning, verification, human review" width="100%">
+</p>
 
 The design rule: **the neural parts only read and explain; everything that
 must be exact is symbolic.**
 
-1. **Extraction (neural + patterns).** The LLM turns the numbered document into
+1. **Extraction (LLM + patterns).** The LLM turns the numbered document into
    typed facts on a small business-document ontology, one fact per statement
    *occurrence*: `L25: document.total_amount = 3229.87`. It is told never to
-   compute, infer or reconcile. If two lines disagree, both become facts.
+   compute, infer or reconcile; if two lines disagree, both become facts.
    Qualitative statements go onto shared boolean slots, so opposites land on
    the same variable: "all goods were delivered in full" →
    `delivery.complete = true`, "position 3 is on backorder" →
@@ -67,54 +89,75 @@ must be exact is symbolic.**
    labeled fields and tables, and its facts are merged in.
 
 2. **Grounding (deterministic).** Each LLM fact's value must literally appear
-   on the line it cites: the number, date, ID or currency, or for claims, the
-   quoted words. If the model cited a neighbouring line, the fact is
-   re-anchored (within ±3 lines). If the value appears nowhere nearby, the
+   on the line it cites. If the model cited a neighbouring line, the fact is
+   re-anchored (within ±3 lines); if the value appears nowhere nearby, the
    fact is dropped as hallucinated. This one step removed every false positive
-   the LLM extractor introduced in our benchmark.
+   the LLM extractor introduced in the benchmark.
 
-3. **Reasoning (Z3).** Facts become constraints; the ontology's **axioms**
-   become hard constraints:
-
-   | Axiom | |
-   | :--- | :--- |
-   | `amount = quantity × unit_price` | per line item |
-   | `subtotal = Σ line amounts` | |
-   | `tax = rate × (subtotal − discount)` | before or after discount |
-   | `total = subtotal − discount + tax` | |
-   | `balance_due = total − amount_paid` | |
-   | `due_date = issue_date + payment_terms` | |
-   | `order ≤ delivery`, `order ≤ issue ≤ due` | date ordering |
-   | `stated item count = number of line items` | |
-   | `fully_paid ⇒ nothing owed`, `prices_include_tax ⇒ total = subtotal − discount` | claims tied to numbers |
-   | one value per slot | e.g. the PO number or payment terms restated differently |
-
-   The reasoner then:
-   - enumerates every **minimal unsatisfiable subset** (MARCO algorithm), i.e.
-     each smallest set of statements that cannot all be true;
+3. **Reasoning (Z3).** Facts become constraints and the ontology's axioms
+   become hard constraints. The reasoner then
+   - enumerates every **minimal unsatisfiable subset** (MARCO), i.e. each
+     smallest set of statements that cannot all be true;
    - computes a **minimum diagnosis**, the smallest set of facts whose being
-     wrong explains every conflict (a hitting set, after Reiter's theory of
-     diagnosis), so one wrong number is reported once, not a dozen times;
+     wrong explains every conflict (a hitting set, after Reiter), so one wrong
+     number is reported once, not a dozen times;
    - derives a **repair value**: what the suspect fact would have to be for
      everything else to hold.
 
-4. **Verification (neural).** The LLM writes a plain-language explanation for
-   each finding. It can also check that each cited fact really means what its
-   slot says, e.g. an old framework-agreement date is not the invoice date.
-   That filter is off by default (`VERIFIER_FILTER=false`): once grounding was
-   in place, it only removed correct findings in our benchmark.
+4. **Verification (LLM).** The LLM writes a plain-language explanation for
+   each finding. It can also reject findings built on a misread fact, but
+   that filter is off by default (`VERIFIER_FILTER=false`): once grounding was
+   in place, it only removed correct findings in the benchmark.
 
 A human reviewer then confirms or dismisses each finding in the web UI.
 
+<details>
+<summary><b>Axioms checked</b></summary>
+
+| Axiom | Notes |
+| :--- | :--- |
+| `amount = quantity × unit_price` | per line item |
+| `subtotal = Σ line amounts` | |
+| `tax = rate × (subtotal − discount)` | before or after discount |
+| `total = subtotal − discount + tax` | |
+| `balance_due = total − amount_paid` | |
+| `due_date = issue_date + payment_terms` | |
+| `order ≤ delivery`, `order ≤ issue ≤ due` | date ordering |
+| `stated item count = number of line items` | |
+| `fully_paid ⇒ nothing owed` | claims tied to numbers |
+| `prices_include_tax ⇒ total = subtotal − discount` | claims tied to numbers |
+| one value per slot | e.g. the PO number or payment terms restated differently |
+
+</details>
+
+## The app
+
+<p align="center">
+  <img src="docs/assets/screenshots/document.png" alt="Document view: suspect lines highlighted next to verified findings with repair values" width="100%">
+  <br><sub>Document view: involved lines are highlighted, each finding names the suspect fact and its consistent value.</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/screenshots/dashboard.png" alt="Dashboard"><p align="center"><sub>Dashboard</sub></p></td>
+    <td width="50%"><img src="docs/assets/screenshots/benchmark.png" alt="Benchmark page"><p align="center"><sub>Latest benchmark run</sub></p></td>
+  </tr>
+</table>
+
+Paste text, upload a `.txt`, `.md`, `.csv` or `.pdf`, or load a generated
+invoice together with its answer key. Each document keeps its extracted facts,
+its findings and the full agent trace, and every finding goes through a
+confirm/dismiss review queue.
+
 ## Results
 
-Synthetic invoices generated by `app/benchmark/generator.py`, seed 7.
+Synthetic invoices generated by `app/benchmark/generator.py`, seed 7, with
 GPT-4o mini for the baseline and the pipeline alike. Run on 2026-11-03; the
-result files and corpora are in [`benchmarks/`](benchmarks/).
+corpora and full per-document results are in [`benchmarks/`](benchmarks/).
 
 **Standard:** 40 documents, 27 with 38 injected inconsistencies, 13 clean.
 
-| System | Precision | Recall | F1 | False positives | Clean docs with a false alarm | Cost / doc |
+| System | Precision | Recall | F1 | False positives | Clean docs falsely flagged | Cost / doc |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | LLM baseline | 0.27 | 0.79 | 0.40 | 83 | 13/13 | $0.0002 |
 | Symbolic only (patterns → Z3, no LLM) | 1.00 | 0.84 | 0.91 | 0 | 0/13 | $0 |
@@ -124,31 +167,30 @@ result files and corpora are in [`benchmarks/`](benchmarks/).
 **Hard:** 30 long documents (8–15 line items, full terms and conditions, up to
 3 injected inconsistencies each): 23 with 40 injected inconsistencies, 7 clean.
 
-| System | Precision | Recall | F1 | False positives | Clean docs with a false alarm | Cost / doc |
+| System | Precision | Recall | F1 | False positives | Clean docs falsely flagged | Cost / doc |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | LLM baseline | 0.27 | 0.62 | 0.38 | 67 | 7/7 | $0.0003 |
 | Symbolic only | 1.00 | 0.90 | 0.95 | 0 | 0/7 | $0 |
 | **Neurosymbolic** | **1.00** | **0.95** | **0.97** | **0** | **0/7** | $0.0024 |
 | Neurosymbolic + verifier filter | 1.00 | 0.93 | 0.96 | 0 | 0/7 | $0.0024 |
 
-**Recall by kind of inconsistency** (standard / hard):
-
-| | Arithmetic | Dates | Conflicting values | Item count | Contradicting claims |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| LLM baseline | 8/11 · 6/15 | 12/13 · 7/9 | 4/4 · 6/6 | 2/4 · 3/6 | 4/6 · 3/4 |
-| Symbolic only | 11/11 · 15/15 | 13/13 · 9/9 | 4/4 · 6/6 | 4/4 · 6/6 | 0/6 · 0/4 |
-| **Neurosymbolic** | **11/11 · 15/15** | **13/13 · 9/9** | **4/4 · 6/6** | **4/4 · 6/6** | **5/6 · 2/4** |
+<p align="center">
+  <img src="docs/assets/recall-by-kind.svg" alt="Recall by kind of inconsistency, baseline vs neurosymbolic" width="100%">
+</p>
 
 What the numbers say:
+
 - Once facts are read correctly, **numeric and date contradictions are found
   exhaustively**. The solver checks every combination, so document length
   doesn't matter.
-- The LLM's job in the pipeline is reading what patterns can't: **contradicting
-  claims**. This is the weakest category and the main thing to improve.
+- The LLM's job in the pipeline is reading what patterns can't:
+  **contradicting claims**. This is the weakest category (7 of 10) and the
+  main thing to improve.
 - The pipeline costs about 5–8× more per document than the baseline, but at
   GPT-4o mini prices that's still a fraction of a cent.
 
-### How the benchmark works
+<details>
+<summary><b>How the benchmark works</b></summary>
 
 Each generated invoice has a header, parties, a line-item table, a totals
 block, payment terms, free-text notes that restate some facts in prose, and
@@ -175,7 +217,11 @@ penalty. Anything else is a false positive. All systems are scored with the
 same rule, and the baseline sees the same numbered lines and returns
 structured JSON, which only makes it easier to score fairly.
 
-**Caveats.**
+</details>
+
+<details>
+<summary><b>Caveats</b></summary>
+
 - These are synthetic documents: a controlled testbed, not proof of
   real-world performance. The next step is a hand-labeled set of real
   invoices; `--corpus` accepts the same JSON format.
@@ -186,7 +232,10 @@ structured JSON, which only makes it easier to score fairly.
   standard and 51 s per hard document, against about 3 s for the baseline),
   because it writes one fact per value.
 
-### Reproducing
+</details>
+
+<details>
+<summary><b>Reproducing the results</b></summary>
 
 ```bash
 cd backend
@@ -198,59 +247,47 @@ python -m app.benchmark.run --systems symbolic                 # no API key need
 ```
 
 Each run prints the tables above and writes a full report (every prediction,
-per document) to `backend/benchmark_results/`. The most recent run is shown on
+per document) to `backend/benchmark_results/`; the most recent run appears on
 the UI's **Benchmark** page. A 40-document run with GPT-4o mini costs about
-5 cents.
+5 cents. The charts in this README are rendered from the committed results
+with `make charts`.
 
-## Getting started
+</details>
+
+## Quick start
 
 Requirements: Python 3.12, Node 20+, and an OpenAI or Anthropic API key for
 the neural parts. Without a key everything runs symbolic-only.
 
-### Backend
-
 ```bash
-cd backend
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env        # then set OPENAI_API_KEY (or LLM_PROVIDER=anthropic + ANTHROPIC_API_KEY)
-uvicorn app.main:app --reload --port 8000
+git clone https://github.com/topoftheblock/anomaly-detection.git
+cd anomaly-detection
+make setup                  # venv + npm install, copies the .env.example files
+# add OPENAI_API_KEY to backend/.env (or LLM_PROVIDER=anthropic + ANTHROPIC_API_KEY)
+make backend                # API on http://localhost:8000  (docs at /docs)
+make frontend               # UI  on http://localhost:5173  (in a second terminal)
 ```
 
-On first start the backend seeds six generated invoices so the UI isn't empty.
-These are analyzed symbolic-only, so startup never spends API credits.
+On first start the backend seeds six generated invoices so the UI isn't
+empty. They are analyzed symbolic-only, so startup never spends API credits.
 
-### Frontend
-
-```bash
-cd frontend
-npm install
-cp .env.example .env        # points at http://localhost:8000
-npm run dev
-```
-
-Open http://localhost:5173 and go to **Analyze Document**. You can paste text,
-upload a `.txt`, `.md`, `.csv` or `.pdf`, or load a generated invoice together
-with its answer key. The document view highlights the lines involved in each
-finding, marks the suspect line, and shows the extracted facts and the full
-agent trace.
-
-### Docker
+**Docker:**
 
 ```bash
 OPENAI_API_KEY=sk-... docker compose up --build
 ```
 
-### Tests
+**Development:**
 
-```bash
-cd backend && source .venv/bin/activate && pytest
-```
+| Command | |
+| :--- | :--- |
+| `make test` | Backend tests: normalization, reasoner (conflicts, diagnosis, repair), pattern extraction and grounding, scoring, API, and the full neurosymbolic path with the LLM stubbed. No test calls an external API. |
+| `make lint` | `ruff` for the backend, `oxlint` for the frontend |
+| `make benchmark` | Benchmark on the committed standard corpus |
+| `make charts` | Regenerate the README charts from `benchmarks/` |
 
-The tests cover normalization, the reasoner (conflicts, diagnosis, repair
-values), the pattern extractor and grounding, the benchmark scoring, the API,
-and the full neurosymbolic path with the LLM stubbed out. No test calls an
-external API.
+CI runs lint, tests and a production frontend build on every push and pull
+request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Configuration
 
@@ -278,23 +315,24 @@ Set in `backend/.env` (see [`backend/.env.example`](backend/.env.example)):
 | `GET /benchmark/latest` | Summary of the latest benchmark run |
 | `GET /benchmark/sample?injections=n` | A freshly generated invoice with its answer key |
 
-Interactive docs at http://localhost:8000/docs.
+Interactive OpenAPI docs at http://localhost:8000/docs.
 
 ## Project layout
 
-```
+```text
 backend/
   app/
     agents/       orchestrator, parsing, extraction (LLM), reasoner (Z3), verifier (LLM)
     symbolic/     facts, ontology + axioms, Z3 reasoner (conflicts, diagnosis, repair),
                   pattern extractor, grounding, value normalization
-    benchmark/    corpus generator, LLM baseline, scoring, CLI runner
+    benchmark/    corpus generator, LLM baseline, scoring, CLI runner, charts
     routers/      REST API
     llm.py        OpenAI / Anthropic structured-output calls
   tests/
-frontend/         React + TypeScript + Vite + Tailwind
+frontend/         React 19 + TypeScript + Vite + Tailwind + React Query
   src/pages/      Dashboard, Review Queue, Document view, Analyze, Benchmark
 benchmarks/       corpora and full results of the runs reported above
+docs/             README graphics, screenshots, original project agenda
 ```
 
 ## Limitations
@@ -302,17 +340,23 @@ benchmarks/       corpora and full results of the runs reported above
 - **Scope:** the ontology covers invoice-style documents: amounts, tax,
   dates, references, line items and a few common claims. Other document types
   need their own slots and axioms; the reasoner itself is generic.
-- **Undetectable by design:** a contradiction is only found if both sides are
-  extracted as facts and an axiom relates them. Errors that are consistent
-  with everything else in the document (a plausible but wrong price) are out
-  of scope. This checks internal consistency, not truth.
+- **Internal consistency, not truth:** a contradiction is only found if both
+  sides are extracted as facts and an axiom relates them. An error consistent
+  with everything else in the document (a plausible but wrong price) is out
+  of scope.
 - **Claims depend on the LLM:** contradicting-claims recall is the weakest
   category and depends on the extraction model's reading.
 - **PDF input** uses plain text extraction (`pypdf`). Scanned documents need
   OCR first.
 
----
+## Background
 
-This repository previously held a rule-based invoice anomaly-detection
-prototype (see [`Agentic_AI_Anomaly_Detection_Agenda.md`](Agentic_AI_Anomaly_Detection_Agenda.md));
-that version is preserved in git history at `f308d8f`.
+This repository started as a rule-based invoice anomaly-detection prototype
+(original plan in [`docs/project-agenda.md`](docs/project-agenda.md), code
+preserved in git history at `f308d8f`) and was rebuilt as a neurosymbolic
+system to answer one question: can an LLM-plus-solver pipeline beat simply
+asking the LLM?
+
+## License
+
+[MIT](LICENSE)

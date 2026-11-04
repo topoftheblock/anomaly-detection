@@ -62,8 +62,8 @@ export function Dashboard() {
               axioms and proves which minimal sets of statements cannot all be true.
             </li>
             <li>
-              <span className="text-emerald-300">Verifier Agent</span> — an LLM rejects candidates caused by misreads
-              and explains the rest.
+              <span className="text-emerald-300">Verifier Agent</span> — an LLM explains each proven finding in plain
+              language and can optionally filter out misreads.
             </li>
           </ol>
           <div className="mt-4 flex gap-4 text-sm text-slate-400">

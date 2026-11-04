@@ -94,7 +94,7 @@ def aggregate(scores: list[DocScore], clean_flags: list[bool]) -> dict:
         for t in s.missed_types:
             total[t] += 1
 
-    clean = [s for s, c in zip(scores, clean_flags) if c]
+    clean = [s for s, c in zip(scores, clean_flags, strict=True) if c]
     return {
         **_prf(tp, fp, fn),
         "tp": tp,

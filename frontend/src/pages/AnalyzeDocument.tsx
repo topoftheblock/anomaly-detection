@@ -41,7 +41,7 @@ export function AnalyzeDocument() {
         <h2 className="text-xl font-semibold text-slate-100">Analyze a document</h2>
         <p className="mt-1 max-w-3xl text-sm text-slate-400">
           Paste text or upload a .txt, .md, .csv or .pdf. The Extraction Agent turns every value and claim into a typed
-          fact, the Reasoner Agent proves contradictions with Z3, and the Verifier Agent filters misreads.
+          fact, the Reasoner Agent proves contradictions with Z3, and the Verifier Agent explains each finding.
         </p>
       </div>
 
